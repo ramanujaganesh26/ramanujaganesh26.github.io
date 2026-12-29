@@ -1,2015 +1,890 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kestrel — Digital Growth &amp; Strategy Agency</title>
-    <meta
-      name="description"
-      content="Kestrel helps ambitious brands scale online through precision SEO, paid acquisition, social media, lifecycle email, editorial content, and revenue analytics."
-    />
-    <meta name="theme-color" content="#0E1A2B" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramanuja Ganesh K — Figma to HTML5/CSS5 &amp; Android Studio Portfolio</title>
+  <meta
+    name="description"
+    content="Design-to-code portfolio of Ramanuja Ganesh K: projects designed and prototyped in Figma and converted directly into HTML5/CSS5 web applications and Kotlin Jetpack Compose Android Studio builds."
+  />
+  <meta name="theme-color" content="#F4F6F9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to portfolio content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Bricolage Grotesque Display + Plus Jakarta Sans UI Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Modern CSS4/CSS5 Layered Stylesheet -->
-    <link rel="stylesheet" href="./css/main.css" />
-    <script src="./js/main.js" defer></script>
-  </head>
-
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <!-- ====================================================================
-         Navigation Header
-         ==================================================================== -->
-    <header class="site-header" id="top">
-      <div class="container site-header__inner">
-        <a class="brand-lockup" href="#top" aria-label="Kestrel Home">
-          <img
-            src="./assets/logos/kestrel-mark-dark.svg"
-            alt=""
-            width="36"
-            height="36"
-          />
-          <span>Kestrel</span>
-        </a>
-
-        <nav class="site-nav" aria-label="Primary navigation">
-          <ul class="site-nav__list">
-            <li><a class="site-nav__link" href="#about">About us</a></li>
-            <li><a class="site-nav__link" href="#services">Services</a></li>
-            <li><a class="site-nav__link" href="#use-cases">Use Cases</a></li>
-            <li><a class="site-nav__link" href="#process">Process</a></li>
-            <li><a class="site-nav__link" href="#team">Team</a></li>
-          </ul>
-          <button
-            type="button"
-            class="btn btn--outline"
-            data-open-quote="General Inquiry"
-          >
-            Request a quote
-          </button>
-        </nav>
-
-        <button
-          type="button"
-          class="site-header__menu-btn"
-          id="mobile-menu-open"
-          aria-label="Open navigation menu"
-          aria-controls="mobile-drawer"
-          aria-expanded="false"
-        >
-          <svg
-            width="22"
-            height="16"
-            viewBox="0 0 22 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M1 1.5H21M1 8H21M1 14.5H21"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Mobile Navigation Drawer -->
-    <dialog
-      class="mobile-drawer"
-      id="mobile-drawer"
-      aria-label="Mobile navigation"
-    >
-      <div class="mobile-drawer__inner">
+  <!-- Sticky Portfolio Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">RG</span>
         <div>
-          <div class="mobile-drawer__top">
-            <span class="brand-lockup">
-              <img
-                src="./assets/logos/kestrel-mark-dark.svg"
-                alt=""
-                width="32"
-                height="32"
-              />
-              <span>Kestrel</span>
-            </span>
-            <button
-              type="button"
-              class="modal__close"
-              data-close-drawer
-              aria-label="Close navigation menu"
-            >
-              &times;
-            </button>
-          </div>
-          <nav aria-label="Mobile links">
-            <ul class="mobile-drawer__links">
-              <li><a href="#about" data-drawer-link>About us</a></li>
-              <li><a href="#services" data-drawer-link>Services</a></li>
-              <li><a href="#use-cases" data-drawer-link>Use Cases</a></li>
-              <li><a href="#process" data-drawer-link>Working Process</a></li>
-              <li><a href="#team" data-drawer-link>Team</a></li>
-              <li><a href="#testimonials" data-drawer-link>Testimonials</a></li>
-              <li><a href="#contact" data-drawer-link>Contact</a></li>
-            </ul>
-          </nav>
+          <div class="brand-name">Ramanuja Ganesh K</div>
+          <div class="brand-sub">Figma Design Systems to Web &amp; Android Code</div>
         </div>
-        <button
-          type="button"
-          class="btn btn--primary btn--full"
-          data-open-quote="General Inquiry"
-          data-drawer-link
-        >
-          Request a quote
-        </button>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#matrix">Handoff Map</a>
+        <a href="#kestrel">Kestrel Web</a>
+        <a href="#stratos">Stratos Android</a>
+        <a href="#dermapulse">DermaPulse</a>
+        <a href="#tegasips">Tega Sips</a>
+        <a href="#stack">Tech Stack</a>
+      </nav>
+
+      <button type="button" class="btn btn-primary" id="printPortfolioBtn">Save PDF Handout</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO — CLEAR TEAM EXPLANATION OF FIGMA -> CODE WORKFLOW
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="status-chip">Built in Figma, shipped in HTML5/CSS5 &amp; Android Studio</span>
+
+          <h1>Designed in Figma and converted straight into working code.</h1>
+
+          <p class="hero-lead">
+            Every project below shows both sides of my workflow so a team can review it in minutes: the exact design system, wireframes, and interactive prototype created in Figma alongside the HTML5/CSS5 web app or Android Studio Kotlin build converted from it.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-cobalt" href="#matrix">Inspect Handoff Matrix</a>
+            <a class="btn" href="./kestrel/" target="_blank" rel="noopener noreferrer">Open Live Kestrel Site</a>
+            <a class="btn" href="https://github.com/ramanujaganesh26/ramanujaganesh26.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </div>
+
+        <!-- Visual 3-Stage Process Card -->
+        <aside class="workflow-card" aria-label="Design to code workflow summary">
+          <div class="workflow-card-head">
+            <h2>How every project moves from Figma to code</h2>
+            <span class="workflow-pill">3-step flow</span>
+          </div>
+
+          <ol class="pipeline-nodes">
+            <li class="pipeline-node" style="--node-tint: #93c5fd;">
+              <span class="node-step" aria-hidden="true">01</span>
+              <div>
+                <strong>Author in Figma</strong>
+                <span>Rebrand color palettes, variable collections, reusable component sets, wireframes, and clickable prototype flows.</span>
+              </div>
+            </li>
+            <li class="pipeline-node" style="--node-tint: #67e8f9;">
+              <span class="node-step" aria-hidden="true">02</span>
+              <div>
+                <strong>Convert 1:1 into production code</strong>
+                <span>Translate tokens and frames into layered HTML5/CSS5 web builds or native Kotlin Jetpack Compose screens in Android Studio.</span>
+              </div>
+            </li>
+            <li class="pipeline-node" style="--node-tint: #6ee7b7;">
+              <span class="node-step" aria-hidden="true">03</span>
+              <div>
+                <strong>Verify running output</strong>
+                <span>Validate desktop &amp; mobile browsers, deploy live via GitHub Pages, and compile zero-warning Android debug APKs.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="workflow-metrics">
+            <div>
+              <strong>4</strong>
+              <span>Shipped projects</span>
+            </div>
+            <div>
+              <strong>237</strong>
+              <span>Wired Figma flows</span>
+            </div>
+            <div>
+              <strong>2 APKs</strong>
+              <span>Compiled in Kotlin</span>
+            </div>
+          </div>
+        </aside>
       </div>
-    </dialog>
-
-    <main id="main-content">
-      <!-- ==================================================================
-           Hero Section & Partner Brands
-           ================================================================== -->
-      <section class="hero" id="about" aria-labelledby="hero-heading">
-        <div class="container">
-          <div class="hero__grid">
-            <div class="hero__content">
-              <h1 class="hero__title" id="hero-heading">
-                Navigating the digital landscape for success
-              </h1>
-              <p class="hero__subtitle">
-                Kestrel partners with ambitious companies to accelerate revenue
-                online through precision SEO, paid acquisition, social media
-                marketing, and editorial content.
-              </p>
-              <div class="hero__actions">
-                <button
-                  type="button"
-                  class="btn btn--primary"
-                  data-open-quote="Strategy Consultation"
-                >
-                  Book a consultation
-                </button>
-              </div>
-            </div>
-
-            <div class="hero__visual" aria-hidden="true">
-              <div class="hero-stage">
-                <div class="hero-stage__layer hero-stage__ring hero-stage__ring--1">
-                  <img src="./assets/hero/ring.svg" alt="" width="566" height="119" />
-                </div>
-                <div class="hero-stage__layer hero-stage__ring hero-stage__ring--2">
-                  <img src="./assets/hero/ring.svg" alt="" width="566" height="119" />
-                </div>
-                <div class="hero-stage__layer hero-stage__ring hero-stage__ring--3">
-                  <img src="./assets/hero/ring.svg" alt="" width="566" height="119" />
-                </div>
-
-                <div class="hero-stage__layer hero-stage__dot-dark">
-                  <img src="./assets/hero/dot-dark.svg" alt="" width="47" height="47" />
-                </div>
-                <div class="hero-stage__layer hero-stage__dot-accent">
-                  <img src="./assets/hero/dot-lime.svg" alt="" width="31" height="31" />
-                </div>
-                <div class="hero-stage__layer hero-stage__dot-accent-sm">
-                  <img src="./assets/hero/dot-lime-sm.svg" alt="" width="20" height="20" />
-                </div>
-
-                <div class="hero-stage__layer hero-stage__star-lg">
-                  <img src="./assets/hero/star-lg.svg" alt="" width="70" height="70" />
-                </div>
-                <div class="hero-stage__layer hero-stage__star-sm">
-                  <img src="./assets/hero/star-sm.svg" alt="" width="36" height="36" />
-                </div>
-
-                <div class="hero-stage__layer hero-stage__megaphone">
-                  <img
-                    src="./assets/hero/megaphone.svg"
-                    alt=""
-                    width="341"
-                    height="368"
-                    fetchpriority="high"
-                  />
-                </div>
-
-                <div class="hero-stage__layer hero-stage__badge-heart">
-                  <img src="./assets/hero/badge-heart.svg" alt="" width="99" height="99" />
-                </div>
-                <div class="hero-stage__layer hero-stage__badge-share">
-                  <img src="./assets/hero/badge-share.svg" alt="" width="95" height="95" />
-                </div>
-                <div class="hero-stage__layer hero-stage__badge-play">
-                  <img src="./assets/hero/badge-play.svg" alt="" width="94" height="94" />
-                </div>
-                <div class="hero-stage__layer hero-stage__badge-pin">
-                  <img src="./assets/hero/badge-pin-bg.svg" alt="" width="102" height="102" />
-                  <img
-                    class="hero-stage__pin-glyph"
-                    src="./assets/hero/badge-pin-icon.svg"
-                    alt=""
-                    width="39"
-                    height="58"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Trusted By Original Client Brands -->
-          <div class="logo-strip" aria-label="Featured partner brands">
-            <ul class="logo-strip__list">
-              <li class="logo-strip__item">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <path d="M4 6L14 23L24 6H19.2L14 15.2L8.8 6H4Z" fill="currentColor" />
-                  <circle cx="14" cy="7" r="2.5" fill="#1F4BFF" />
-                </svg>
-                <span class="client-mark__veltro">Veltro</span>
-              </li>
-
-              <li class="logo-strip__item">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="2.5" />
-                  <path d="M14 5L17.5 14L14 23L10.5 14L14 5Z" fill="currentColor" />
-                </svg>
-                <span class="client-mark__norden">norden</span>
-              </li>
-
-              <li class="logo-strip__item">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <rect x="3.5" y="4" width="21" height="6" rx="2" fill="currentColor" />
-                  <rect x="3.5" y="12.5" width="15" height="5" rx="2" fill="currentColor" />
-                  <rect x="3.5" y="20" width="21" height="4" rx="2" fill="currentColor" />
-                </svg>
-                <span class="client-mark__quarry">Quarry</span>
-              </li>
-
-              <li class="logo-strip__item">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <path
-                    d="M14 3V25M3 14H25M6.2 6.2L21.8 21.8M21.8 6.2L6.2 21.8"
-                    stroke="currentColor"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                  />
-                  <circle cx="14" cy="14" r="4" fill="#F8FAFC" stroke="currentColor" stroke-width="2.2" />
-                </svg>
-                <span class="client-mark__lumina">Lumina</span>
-              </li>
-
-              <li class="logo-strip__item">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <ellipse
-                    cx="14"
-                    cy="14"
-                    rx="11"
-                    ry="5.2"
-                    transform="rotate(-30 14 14)"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                  />
-                  <ellipse
-                    cx="14"
-                    cy="14"
-                    rx="11"
-                    ry="5.2"
-                    transform="rotate(30 14 14)"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                  />
-                  <circle cx="14" cy="14" r="2.6" fill="currentColor" />
-                </svg>
-                <span class="client-mark__aetheris">Aetheris</span>
-              </li>
-
-              <li class="logo-strip__item">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <rect x="4" y="4" width="9" height="9" rx="3" fill="currentColor" />
-                  <rect x="15" y="4" width="9" height="9" rx="4.5" fill="currentColor" />
-                  <rect x="4" y="15" width="9" height="9" rx="4.5" fill="currentColor" />
-                  <rect x="15" y="15" width="9" height="9" rx="3" fill="currentColor" />
-                </svg>
-                <span class="client-mark__bramble">
-                  bramble<span class="client-mark__dot">.</span>
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Services Section (2x3 Elevated Grid with Container Queries)
-           ================================================================== -->
-      <section class="section" id="services" aria-labelledby="services-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="heading-highlight t-h2" id="services-heading">
-              <span class="heading-highlight__line">Services</span>
-            </h2>
-            <p class="section-header__desc">
-              At Kestrel, we combine technical depth and creative clarity across
-              six integrated growth disciplines to help your business thrive:
-            </p>
-          </div>
-
-          <div class="services-grid">
-            <!-- Card 1: SEO -->
-            <article class="brutal-card service-card">
-              <div class="service-card__body">
-                <h3 class="heading-highlight service-card__title">
-                  <span class="heading-highlight__line">Search engine</span>
-                  <span class="heading-highlight__line">optimization</span>
-                </h3>
-                <button
-                  type="button"
-                  class="action-link"
-                  data-detail-type="service"
-                  data-detail-id="seo"
-                >
-                  <span class="action-link__icon" aria-hidden="true">
-                    <img
-                      src="./assets/icons/arrow-dark-circle.svg"
-                      alt=""
-                      width="41"
-                      height="41"
-                    />
-                  </span>
-                  <span class="action-link__label">Learn more</span>
-                </button>
-              </div>
-              <div
-                class="service-card__media service-card__media--seo"
-                aria-hidden="true"
-              >
-                <img
-                  src="./assets/services/seo.png"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-
-            <!-- Card 2: PPC -->
-            <article class="brutal-card service-card service-card--accent">
-              <div class="service-card__body">
-                <h3
-                  class="heading-highlight heading-highlight--white service-card__title"
-                >
-                  <span class="heading-highlight__line">Pay-per-click</span>
-                  <span class="heading-highlight__line">advertising</span>
-                </h3>
-                <button
-                  type="button"
-                  class="action-link"
-                  data-detail-type="service"
-                  data-detail-id="ppc"
-                >
-                  <span class="action-link__icon" aria-hidden="true">
-                    <img
-                      src="./assets/icons/arrow-dark-circle.svg"
-                      alt=""
-                      width="41"
-                      height="41"
-                    />
-                  </span>
-                  <span class="action-link__label">Learn more</span>
-                </button>
-              </div>
-              <div
-                class="service-card__media service-card__media--ppc"
-                aria-hidden="true"
-              >
-                <img
-                  src="./assets/services/ppc.png"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-
-            <!-- Card 3: Social Media -->
-            <article class="brutal-card service-card service-card--dark">
-              <div class="service-card__body">
-                <h3
-                  class="heading-highlight heading-highlight--white service-card__title"
-                >
-                  <span class="heading-highlight__line">Social Media</span>
-                  <span class="heading-highlight__line">Marketing</span>
-                </h3>
-                <button
-                  type="button"
-                  class="action-link action-link--light"
-                  data-detail-type="service"
-                  data-detail-id="social"
-                >
-                  <span class="action-link__icon" aria-hidden="true">
-                    <img
-                      src="./assets/icons/arrow-light-circle.svg"
-                      alt=""
-                      width="41"
-                      height="41"
-                    />
-                  </span>
-                  <span class="action-link__label">Learn more</span>
-                </button>
-              </div>
-              <div
-                class="service-card__media service-card__media--social"
-                aria-hidden="true"
-              >
-                <img
-                  src="./assets/services/social.png"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-
-            <!-- Card 4: Email Marketing -->
-            <article class="brutal-card service-card">
-              <div class="service-card__body">
-                <h3 class="heading-highlight service-card__title">
-                  <span class="heading-highlight__line">Email</span>
-                  <span class="heading-highlight__line">Marketing</span>
-                </h3>
-                <button
-                  type="button"
-                  class="action-link"
-                  data-detail-type="service"
-                  data-detail-id="email"
-                >
-                  <span class="action-link__icon" aria-hidden="true">
-                    <img
-                      src="./assets/icons/arrow-dark-circle.svg"
-                      alt=""
-                      width="41"
-                      height="41"
-                    />
-                  </span>
-                  <span class="action-link__label">Learn more</span>
-                </button>
-              </div>
-              <div
-                class="service-card__media service-card__media--email"
-                aria-hidden="true"
-              >
-                <img
-                  src="./assets/services/email.png"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-
-            <!-- Card 5: Content Creation -->
-            <article class="brutal-card service-card service-card--accent">
-              <div class="service-card__body">
-                <h3
-                  class="heading-highlight heading-highlight--white service-card__title"
-                >
-                  <span class="heading-highlight__line">Content</span>
-                  <span class="heading-highlight__line">Creation</span>
-                </h3>
-                <button
-                  type="button"
-                  class="action-link"
-                  data-detail-type="service"
-                  data-detail-id="content"
-                >
-                  <span class="action-link__icon" aria-hidden="true">
-                    <img
-                      src="./assets/icons/arrow-dark-circle.svg"
-                      alt=""
-                      width="41"
-                      height="41"
-                    />
-                  </span>
-                  <span class="action-link__label">Learn more</span>
-                </button>
-              </div>
-              <div
-                class="service-card__media service-card__media--content"
-                aria-hidden="true"
-              >
-                <img
-                  src="./assets/services/content.png"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-
-            <!-- Card 6: Analytics & Tracking -->
-            <article class="brutal-card service-card service-card--dark">
-              <div class="service-card__body">
-                <h3 class="heading-highlight service-card__title">
-                  <span class="heading-highlight__line">Analytics and</span>
-                  <span class="heading-highlight__line">Tracking</span>
-                </h3>
-                <button
-                  type="button"
-                  class="action-link action-link--light"
-                  data-detail-type="service"
-                  data-detail-id="analytics"
-                >
-                  <span class="action-link__icon" aria-hidden="true">
-                    <img
-                      src="./assets/icons/arrow-light-circle.svg"
-                      alt=""
-                      width="41"
-                      height="41"
-                    />
-                  </span>
-                  <span class="action-link__label">Learn more</span>
-                </button>
-              </div>
-              <div
-                class="service-card__media service-card__media--analytics"
-                aria-hidden="true"
-              >
-                <img
-                  src="./assets/services/analytics.png"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Mid-Page Proposal CTA Banner
-           ================================================================== -->
-      <section class="section" aria-labelledby="cta-heading">
-        <div class="container">
-          <div class="cta-banner">
-            <div class="cta-banner__content">
-              <h2 class="t-h3" id="cta-heading">Let&rsquo;s make things happen</h2>
-              <p class="cta-banner__copy">
-                Connect with Kestrel today to discover how our full-funnel
-                growth strategies can compound qualified demand for your brand.
-              </p>
-              <button
-                type="button"
-                class="btn btn--primary"
-                data-jump-quote="Full Growth Proposal"
-              >
-                Get your free proposal
-              </button>
-            </div>
-            <div class="cta-banner__art" aria-hidden="true">
-              <img
-                src="./assets/illustrations/cta-orbit.svg"
-                alt=""
-                width="359"
-                height="394"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Case Studies Section
-           ================================================================== -->
-      <section class="section" id="use-cases" aria-labelledby="cases-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="heading-highlight t-h2" id="cases-heading">
-              <span class="heading-highlight__line">Case Studies</span>
-            </h2>
-            <p class="section-header__desc">
-              Explore Real-Life Examples of Our Proven Digital Marketing Success
-              through Our Case Studies
-            </p>
-          </div>
-
-          <div class="case-studies">
-            <div class="case-studies__grid">
-              <article class="case-study">
-                <span class="case-study__metric">+50% traffic &bull; +25% sales</span>
-                <p class="case-study__text">
-                  For a multi-location hospitality group, we built a targeted
-                  PPC campaign that drove a 50% lift in website traffic and a
-                  25% increase in direct bookings.
-                </p>
-                <button
-                  type="button"
-                  class="action-link action-link--accent"
-                  data-detail-type="case"
-                  data-detail-id="restaurant"
-                >
-                  <span class="action-link__label">Learn more</span>
-                  <img
-                    class="action-link__arrow"
-                    src="./assets/icons/arrow-lime.svg"
-                    alt=""
-                    width="20"
-                    height="20"
-                  />
-                </button>
-              </article>
-
-              <article class="case-study">
-                <span class="case-study__metric">#1 Page Rank &bull; +200% organic</span>
-                <p class="case-study__text">
-                  For Quarry, a B2B cloud software platform, we led an SEO
-                  architecture overhaul that earned page-one rankings and a 200%
-                  surge in organic traffic.
-                </p>
-                <button
-                  type="button"
-                  class="action-link action-link--accent"
-                  data-detail-type="case"
-                  data-detail-id="b2b-saas"
-                >
-                  <span class="action-link__label">Learn more</span>
-                  <img
-                    class="action-link__arrow"
-                    src="./assets/icons/arrow-lime.svg"
-                    alt=""
-                    width="20"
-                    height="20"
-                  />
-                </button>
-              </article>
-
-              <article class="case-study">
-                <span class="case-study__metric">+25% followers &bull; +20% sales</span>
-                <p class="case-study__text">
-                  For Bramble Retail, we launched a creator-led social media
-                  campaign that grew audience reach by 25% and generated a 20%
-                  increase in online sales.
-                </p>
-                <button
-                  type="button"
-                  class="action-link action-link--accent"
-                  data-detail-type="case"
-                  data-detail-id="retail-chain"
-                >
-                  <span class="action-link__label">Learn more</span>
-                  <img
-                    class="action-link__arrow"
-                    src="./assets/icons/arrow-lime.svg"
-                    alt=""
-                    width="20"
-                    height="20"
-                  />
-                </button>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Our Working Process (Native HTML5 Exclusive Accordion + CSS5)
-           ================================================================== -->
-      <section class="section" id="process" aria-labelledby="process-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="heading-highlight t-h2" id="process-heading">
-              <span class="heading-highlight__line">Our Working Process</span>
-            </h2>
-            <p class="section-header__desc section-header__desc--narrow">
-              Step-by-Step Guide to Achieving Your Business Goals
-            </p>
-          </div>
-
-          <div class="process-list">
-            <details class="brutal-card process-item" name="working-process" open>
-              <summary class="process-item__summary">
-                <span class="process-item__heading">
-                  <span class="process-item__num">01</span>
-                  <span class="process-item__title">Consultation</span>
-                </span>
-                <span class="process-item__toggle" aria-hidden="true">
-                  <img
-                    class="process-item__icon-plus"
-                    src="./assets/icons/plus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                  <img
-                    class="process-item__icon-minus"
-                    src="./assets/icons/minus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                </span>
-              </summary>
-              <div class="process-item__body">
-                <div class="process-item__divider" aria-hidden="true"></div>
-                <p class="process-item__text">
-                  During the initial consultation, we will discuss your business
-                  goals and objectives, target audience, and current marketing
-                  efforts. This allows us to understand your needs and tailor
-                  our services to best fit your requirements.
-                </p>
-              </div>
-            </details>
-
-            <details class="brutal-card process-item" name="working-process">
-              <summary class="process-item__summary">
-                <span class="process-item__heading">
-                  <span class="process-item__num">02</span>
-                  <span class="process-item__title">
-                    Research and Strategy Development
-                  </span>
-                </span>
-                <span class="process-item__toggle" aria-hidden="true">
-                  <img
-                    class="process-item__icon-plus"
-                    src="./assets/icons/plus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                  <img
-                    class="process-item__icon-minus"
-                    src="./assets/icons/minus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                </span>
-              </summary>
-              <div class="process-item__body">
-                <div class="process-item__divider" aria-hidden="true"></div>
-                <p class="process-item__text">
-                  We audit your competitive landscape, search demand, conversion
-                  funnels, and channel economics to build a prioritized 90-day
-                  growth roadmap with clear KPIs, budget allocations, and
-                  measurable revenue targets.
-                </p>
-              </div>
-            </details>
-
-            <details class="brutal-card process-item" name="working-process">
-              <summary class="process-item__summary">
-                <span class="process-item__heading">
-                  <span class="process-item__num">03</span>
-                  <span class="process-item__title">Implementation</span>
-                </span>
-                <span class="process-item__toggle" aria-hidden="true">
-                  <img
-                    class="process-item__icon-plus"
-                    src="./assets/icons/plus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                  <img
-                    class="process-item__icon-minus"
-                    src="./assets/icons/minus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                </span>
-              </summary>
-              <div class="process-item__body">
-                <div class="process-item__divider" aria-hidden="true"></div>
-                <p class="process-item__text">
-                  Our specialists launch technical SEO upgrades, high-intent ad
-                  campaigns, landing page experiments, and automated lifecycle
-                  flows—all wired with clean server-side attribution tracking
-                  from day one.
-                </p>
-              </div>
-            </details>
-
-            <details class="brutal-card process-item" name="working-process">
-              <summary class="process-item__summary">
-                <span class="process-item__heading">
-                  <span class="process-item__num">04</span>
-                  <span class="process-item__title">
-                    Monitoring and Optimization
-                  </span>
-                </span>
-                <span class="process-item__toggle" aria-hidden="true">
-                  <img
-                    class="process-item__icon-plus"
-                    src="./assets/icons/plus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                  <img
-                    class="process-item__icon-minus"
-                    src="./assets/icons/minus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                </span>
-              </summary>
-              <div class="process-item__body">
-                <div class="process-item__divider" aria-hidden="true"></div>
-                <p class="process-item__text">
-                  We continuously monitor cost per acquisition, search rankings,
-                  creative fatigue, and funnel drop-offs—running weekly A/B
-                  tests and bid refinements so every dollar compounds in
-                  efficiency.
-                </p>
-              </div>
-            </details>
-
-            <details class="brutal-card process-item" name="working-process">
-              <summary class="process-item__summary">
-                <span class="process-item__heading">
-                  <span class="process-item__num">05</span>
-                  <span class="process-item__title">
-                    Reporting and Communication
-                  </span>
-                </span>
-                <span class="process-item__toggle" aria-hidden="true">
-                  <img
-                    class="process-item__icon-plus"
-                    src="./assets/icons/plus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                  <img
-                    class="process-item__icon-minus"
-                    src="./assets/icons/minus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                </span>
-              </summary>
-              <div class="process-item__body">
-                <div class="process-item__divider" aria-hidden="true"></div>
-                <p class="process-item__text">
-                  You get transparent live dashboards and concise bi-weekly
-                  executive recaps highlighting pipeline impact, experiment
-                  winners, and exact next actions—never vanity metrics or opaque
-                  spreadsheets.
-                </p>
-              </div>
-            </details>
-
-            <details class="brutal-card process-item" name="working-process">
-              <summary class="process-item__summary">
-                <span class="process-item__heading">
-                  <span class="process-item__num">06</span>
-                  <span class="process-item__title">Continual Improvement</span>
-                </span>
-                <span class="process-item__toggle" aria-hidden="true">
-                  <img
-                    class="process-item__icon-plus"
-                    src="./assets/icons/plus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                  <img
-                    class="process-item__icon-minus"
-                    src="./assets/icons/minus.svg"
-                    alt=""
-                    width="58"
-                    height="58"
-                  />
-                </span>
-              </summary>
-              <div class="process-item__body">
-                <div class="process-item__divider" aria-hidden="true"></div>
-                <p class="process-item__text">
-                  Every quarter we recalibrate channel mix against market shifts
-                  and emerging search behaviors, scaling winning playbooks into
-                  new segments to sustain predictable long-term growth.
-                </p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Team Section (Redesigned Leadership Roster & Amber Duotone Portraits)
-           ================================================================== -->
-      <section class="section" id="team" aria-labelledby="team-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="heading-highlight t-h2" id="team-heading">
-              <span class="heading-highlight__line">Team</span>
-            </h2>
-            <p class="section-header__desc section-header__desc--medium">
-              Meet the strategists, analysts, and creatives behind Kestrel&rsquo;s
-              client growth programs
-            </p>
-          </div>
-
-          <div class="team-grid" id="team-grid">
-            <!-- Member 1 -->
-            <article class="brutal-card team-card">
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/john-smith.png"
-                      alt="Portrait of Owen Gallagher"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 50% 24%"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Owen Gallagher</h3>
-                  <p class="team-card__role">Founder &amp; Managing Partner</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Owen Gallagher on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                11+ years leading multi-channel growth strategy across SaaS and
-                commerce brands. Specializes in search economics and GTM scale.
-              </p>
-            </article>
-
-            <!-- Member 2 -->
-            <article class="brutal-card team-card">
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/jane-doe.png"
-                      alt="Portrait of Nadia Osei"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 50% 22%"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Nadia Osei</h3>
-                  <p class="team-card__role">Head of Operations</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Nadia Osei on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                8+ years orchestrating cross-functional delivery teams, sprint
-                velocity, and executive client partnerships.
-              </p>
-            </article>
-
-            <!-- Member 3 -->
-            <article class="brutal-card team-card">
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/michael-brown.png"
-                      alt="Portrait of Theo Lindstrom"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 62% 20%"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Theo Lindstrom</h3>
-                  <p class="team-card__role">Principal SEO Architect</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Theo Lindstrom on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                6+ years building technical SEO systems, international site
-                migrations, and high-converting organic search funnels.
-              </p>
-            </article>
-
-            <!-- Member 4 -->
-            <article class="brutal-card team-card">
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/emily-johnson.png"
-                      alt="Portrait of Claire Takahashi"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 50% 42%; --portrait-scale: 2.15; --portrait-origin: 48% 36%"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Claire Takahashi</h3>
-                  <p class="team-card__role">Director of Paid Acquisition</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Claire Takahashi on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                5+ years managing multi-million-dollar paid search and shopping
-                portfolios focused on verified pipeline ROAS.
-              </p>
-            </article>
-
-            <!-- Member 5 -->
-            <article class="brutal-card team-card">
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/brian-williams.jpg"
-                      alt="Portrait of Mateo Alvarez"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 55% 32%; --portrait-scale: 1.25; --portrait-origin: 54% 35%"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Mateo Alvarez</h3>
-                  <p class="team-card__role">Social &amp; Brand Strategist</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Mateo Alvarez on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                5+ years shaping distinctive brand narratives, creator engines,
-                and community growth across LinkedIn, Instagram, and TikTok.
-              </p>
-            </article>
-
-            <!-- Member 6 -->
-            <article class="brutal-card team-card">
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/sarah-kim.jpg"
-                      alt="Portrait of Soraia Mendes"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 50% 45%"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Soraia Mendes</h3>
-                  <p class="team-card__role">Editorial &amp; Content Lead</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Soraia Mendes on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                4+ years authoring research-led editorial guides, customer case
-                studies, and product-led SEO content for high-growth teams.
-              </p>
-            </article>
-
-            <!-- Additional Team Members (Revealed via "See all team") -->
-            <article class="brutal-card team-card" data-extra-member hidden>
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/michael-brown.png"
-                      alt="Portrait of Devon Brooks"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 45% 22%; transform: scaleX(-1)"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Devon Brooks</h3>
-                  <p class="team-card__role">Analytics &amp; CRO Lead</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Devon Brooks on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                6+ years building GA4 attribution models, Looker dashboards, and
-                experimentation programs that lift landing page conversion.
-              </p>
-            </article>
-
-            <article class="brutal-card team-card" data-extra-member hidden>
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/jane-doe.png"
-                      alt="Portrait of Ananya Rao"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 50% 25%; transform: scaleX(-1)"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Ananya Rao</h3>
-                  <p class="team-card__role">Lifecycle Email Strategist</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ananya Rao on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                5+ years designing automated retention sequences, deliverability
-                architecture, and behavioral CRM campaigns.
-              </p>
-            </article>
-
-            <article class="brutal-card team-card" data-extra-member hidden>
-              <div class="team-card__top">
-                <div class="team-card__avatar">
-                  <img
-                    class="team-card__shadow"
-                    src="./assets/team/clover-shadow.svg"
-                    alt=""
-                    width="98"
-                    height="98"
-                    aria-hidden="true"
-                  />
-                  <div class="team-card__portrait">
-                    <img
-                      src="./assets/team/john-smith.png"
-                      alt="Portrait of Henrik Vestergaard"
-                      width="98"
-                      height="98"
-                      style="--portrait-pos: 50% 28%; transform: scaleX(-1)"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <div class="team-card__meta">
-                  <h3 class="team-card__name">Henrik Vestergaard</h3>
-                  <p class="team-card__role">Paid Social Director</p>
-                </div>
-                <a
-                  class="team-card__social"
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Henrik Vestergaard on LinkedIn"
-                >
-                  <img
-                    src="./assets/icons/linkedin.svg"
-                    alt=""
-                    width="34"
-                    height="34"
-                  />
-                </a>
-              </div>
-              <div class="team-card__divider" aria-hidden="true"></div>
-              <p class="team-card__bio">
-                6+ years scaling creative testing engines across Meta, LinkedIn,
-                and TikTok with full-funnel ROAS discipline.
-              </p>
-            </article>
-          </div>
-
-          <div class="team-footer">
-            <button
-              type="button"
-              class="btn btn--primary"
-              id="toggle-team-btn"
-              aria-expanded="false"
-              aria-controls="team-grid"
-            >
-              See all team
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Testimonials Interactive Carousel (5 Client Reviews for Kestrel)
-           ================================================================== -->
-      <section
-        class="section"
-        id="testimonials"
-        aria-labelledby="testimonials-heading"
-      >
-        <div class="container">
-          <div class="section-header">
-            <h2 class="heading-highlight t-h2" id="testimonials-heading">
-              <span class="heading-highlight__line">Testimonials</span>
-            </h2>
-            <p class="section-header__desc section-header__desc--medium">
-              Hear from our partners across fintech, SaaS, and retail on how
-              Kestrel accelerates measurable growth
-            </p>
-          </div>
-
-          <div
-            class="testimonials-shell"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Client testimonials"
-          >
-            <div class="testimonials-viewport" id="testimonials-viewport">
-              <div class="testimonials-track" id="testimonials-track">
-                <figure class="testimonial-slide" data-slide="0">
-                  <blockquote class="testimonial-slide__bubble">
-                    <p class="testimonial-slide__quote">
-                      &ldquo;We have been working with Kestrel for the past year
-                      and have seen a sustained surge in qualified traffic and
-                      demos. Their strategists are responsive, analytical, and
-                      genuinely invested in our long-term unit economics.&rdquo;
-                    </p>
-                  </blockquote>
-                  <figcaption class="testimonial-slide__author">
-                    <cite>Marcus Vance</cite>
-                    <span>Marketing Director at Veltro Payments</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="testimonial-slide is-active" data-slide="1">
-                  <blockquote class="testimonial-slide__bubble">
-                    <p class="testimonial-slide__quote">
-                      &ldquo;Within two quarters of partnering with Kestrel on
-                      technical SEO and paid search, our qualified demo pipeline
-                      more than doubled while our cost per lead dropped by 34%.
-                      Their reporting is transparent and every sprint ties
-                      directly back to revenue.&rdquo;
-                    </p>
-                  </blockquote>
-                  <figcaption class="testimonial-slide__author">
-                    <cite>Elena Rostova</cite>
-                    <span>VP of Growth at Quarry Cloud</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="testimonial-slide" data-slide="2">
-                  <blockquote class="testimonial-slide__bubble">
-                    <p class="testimonial-slide__quote">
-                      &ldquo;Kestrel rebuilt our entire email automation and
-                      paid social creative workflow ahead of Q4. Repeat customer
-                      revenue climbed 28% year over year, and their team felt
-                      like an embedded extension of our in-house brand
-                      studio.&rdquo;
-                    </p>
-                  </blockquote>
-                  <figcaption class="testimonial-slide__author">
-                    <cite>Daniel Okafor</cite>
-                    <span>Head of Ecommerce at Bramble Retail</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="testimonial-slide" data-slide="3">
-                  <blockquote class="testimonial-slide__bubble">
-                    <p class="testimonial-slide__quote">
-                      &ldquo;Before Kestrel, our analytics setup left us
-                      guessing which campaigns actually closed deals. They
-                      implemented clean attribution, reworked our landing pages,
-                      and unlocked a 3.4&times; return on ad spend inside four
-                      months.&rdquo;
-                    </p>
-                  </blockquote>
-                  <figcaption class="testimonial-slide__author">
-                    <cite>Hannah Lindqvist</cite>
-                    <span>Co-Founder at Lumina Health</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="testimonial-slide" data-slide="4">
-                  <blockquote class="testimonial-slide__bubble">
-                    <p class="testimonial-slide__quote">
-                      &ldquo;From keyword architecture to executive thought
-                      leadership articles, Kestrel turned our editorial hub into
-                      our highest-converting acquisition channel. Consistent,
-                      sharp, and genuinely proactive every week.&rdquo;
-                    </p>
-                  </blockquote>
-                  <figcaption class="testimonial-slide__author">
-                    <cite>Kenji Takahashi</cite>
-                    <span>Chief Revenue Officer at Aetheris</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-
-            <div class="testimonials-controls">
-              <button
-                type="button"
-                class="carousel-arrow carousel-arrow--prev"
-                id="carousel-prev"
-                aria-label="Previous testimonial"
-              >
-                <img
-                  src="./assets/icons/arrow-left.svg"
-                  alt=""
-                  width="23"
-                  height="22"
-                />
-              </button>
-
-              <div
-                class="carousel-stars"
-                role="tablist"
-                aria-label="Select testimonial slide"
-              >
-                <button
-                  type="button"
-                  class="carousel-star"
-                  role="tab"
-                  aria-selected="false"
-                  aria-label="Testimonial 1"
-                  data-go-slide="0"
-                >
-                  <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                    <path d="M7 0L8.89 5.11L14 7L8.89 8.89L7 14L5.11 8.89L0 7L5.11 5.11L7 0Z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="carousel-star is-active"
-                  role="tab"
-                  aria-selected="true"
-                  aria-label="Testimonial 2"
-                  data-go-slide="1"
-                >
-                  <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                    <path d="M7 0L8.89 5.11L14 7L8.89 8.89L7 14L5.11 8.89L0 7L5.11 5.11L7 0Z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="carousel-star"
-                  role="tab"
-                  aria-selected="false"
-                  aria-label="Testimonial 3"
-                  data-go-slide="2"
-                >
-                  <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                    <path d="M7 0L8.89 5.11L14 7L8.89 8.89L7 14L5.11 8.89L0 7L5.11 5.11L7 0Z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="carousel-star"
-                  role="tab"
-                  aria-selected="false"
-                  aria-label="Testimonial 4"
-                  data-go-slide="3"
-                >
-                  <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                    <path d="M7 0L8.89 5.11L14 7L8.89 8.89L7 14L5.11 8.89L0 7L5.11 5.11L7 0Z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="carousel-star"
-                  role="tab"
-                  aria-selected="false"
-                  aria-label="Testimonial 5"
-                  data-go-slide="4"
-                >
-                  <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                    <path d="M7 0L8.89 5.11L14 7L8.89 8.89L7 14L5.11 8.89L0 7L5.11 5.11L7 0Z" />
-                  </svg>
-                </button>
-              </div>
-
-              <button
-                type="button"
-                class="carousel-arrow carousel-arrow--next"
-                id="carousel-next"
-                aria-label="Next testimonial"
-              >
-                <img
-                  src="./assets/icons/arrow-right.svg"
-                  alt=""
-                  width="23"
-                  height="22"
-                />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Contact Us Section
-           ================================================================== -->
-      <section class="section" id="contact" aria-labelledby="contact-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="heading-highlight t-h2" id="contact-heading">
-              <span class="heading-highlight__line">Contact Us</span>
-            </h2>
-            <p class="section-header__desc section-header__desc--narrow">
-              Connect with Us: Let&rsquo;s Discuss Your Digital Marketing Needs
-            </p>
-          </div>
-
-          <div class="contact-panel">
-            <form class="contact-form" id="contact-form" novalidate>
-              <fieldset class="radio-group">
-                <legend class="sr-only">Inquiry type</legend>
-                <label class="radio-pill">
-                  <input
-                    type="radio"
-                    name="inquiryType"
-                    value="say-hi"
-                    checked
-                  />
-                  <span>Say Hi</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="inquiryType" value="quote" />
-                  <span>Get a Quote</span>
-                </label>
-              </fieldset>
-
-              <div class="contact-form__fields">
-                <div class="field">
-                  <label class="field__label" for="contact-name">Name</label>
-                  <input
-                    class="field__input"
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="Your name"
-                  />
-                </div>
-
-                <div class="field">
-                  <label class="field__label" for="contact-email">
-                    Email<span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    class="field__input"
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    placeholder="you@company.com"
-                    required
-                  />
-                  <span class="field__error" role="alert">
-                    Please enter a valid work or personal email address.
-                  </span>
-                </div>
-
-                <div class="field field--conditional">
-                  <label class="field__label" for="contact-service">
-                    Primary Service of Interest
-                  </label>
-                  <select
-                    class="field__select"
-                    id="contact-service"
-                    name="service"
-                  >
-                    <option value="Full Growth Proposal">
-                      Full Growth Proposal
-                    </option>
-                    <option value="Search Engine Optimization">
-                      Search Engine Optimization (SEO)
-                    </option>
-                    <option value="Pay-Per-Click Advertising">
-                      Pay-Per-Click Advertising (PPC)
-                    </option>
-                    <option value="Social Media Marketing">
-                      Social Media Marketing
-                    </option>
-                    <option value="Email Marketing">Email Marketing</option>
-                    <option value="Content Creation">Content Creation</option>
-                    <option value="Analytics and Tracking">
-                      Analytics and Tracking
-                    </option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label class="field__label" for="contact-message">
-                    Message<span aria-hidden="true">*</span>
-                  </label>
-                  <textarea
-                    class="field__textarea"
-                    id="contact-message"
-                    name="message"
-                    placeholder="Tell us about your goals, timeline, and current channels..."
-                    minlength="10"
-                    required
-                  ></textarea>
-                  <span class="field__error" role="alert">
-                    Please share a brief message (at least 10 characters).
-                  </span>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn--primary btn--full">
-                Send Message
-              </button>
-
-              <p
-                class="contact-form__status"
-                id="contact-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-            </form>
-
-            <div class="contact-panel__art" aria-hidden="true">
-              <img
-                src="./assets/illustrations/contact-sun.svg"
-                alt=""
-                width="692"
-                height="648"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    </section>
 
     <!-- ====================================================================
-         Footer
+         TEAM AT-A-GLANCE HANDOFF MATRIX + ZERO-JS CSS5 :has() FILTER
          ==================================================================== -->
-    <div class="site-footer-wrap">
+    <section class="matrix-section" id="matrix">
       <div class="container">
-        <footer class="site-footer">
-          <div class="site-footer__top">
-            <a
-              class="brand-lockup brand-lockup--light"
-              href="#top"
-              aria-label="Kestrel back to top"
-            >
-              <img
-                src="./assets/logos/kestrel-mark-light.svg"
-                alt=""
-                width="32"
-                height="32"
-              />
-              <span>Kestrel</span>
-            </a>
-
-            <nav class="site-footer__nav" aria-label="Footer navigation">
-              <a href="#about">About us</a>
-              <a href="#services">Services</a>
-              <a href="#use-cases">Use Cases</a>
-              <a href="#process">Process</a>
-              <a href="#team">Team</a>
-            </nav>
-
-            <div class="site-footer__socials" aria-label="Social media">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Kestrel on LinkedIn"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"
-                  />
-                </svg>
-              </a>
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Kestrel on Facebook"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.17 2.1 15.94 2 14.64 2C11.93 2 10 3.66 10 6.7V9.5H7V13.5H10V22H14V13.5Z"
-                  />
-                </svg>
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Kestrel on X"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z"
-                  />
-                </svg>
-              </a>
-            </div>
+        <div class="matrix-top">
+          <div>
+            <h2>At-a-glance Figma to Code map</h2>
+            <p>Filter by target platform to walk a web or mobile team straight through the relevant builds.</p>
           </div>
 
-          <div class="site-footer__middle">
-            <div class="site-footer__contact">
-              <span class="site-footer__badge">Contact us:</span>
-              <address>
-                <p>
-                  Email:
-                  <a href="mailto:hello@kestreldigital.co">hello@kestreldigital.co</a>
-                </p>
-                <p>
-                  Phone: <a href="tel:+15035550194">(503) 555-0194</a>
-                </p>
-                <p>
-                  Address: 480 Mercer Ave, Suite 400<br />
-                  Portland, OR 97205
-                </p>
-              </address>
-            </div>
+          <!-- Zero-JS Filter powered purely by CSS5 :has() -->
+          <fieldset class="filter-bar">
+            <legend>Filter projects by target platform</legend>
+            <label class="filter-option">
+              <input type="radio" name="portfolio-track" id="filter-all" checked />
+              All projects <span class="filter-count">4</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="portfolio-track" id="filter-web" />
+              Figma to HTML5 / CSS5 <span class="filter-count">3</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="portfolio-track" id="filter-android" />
+              Figma to Android Studio <span class="filter-count">2</span>
+            </label>
+          </fieldset>
+        </div>
 
-            <form class="newsletter-box" id="newsletter-form" novalidate>
-              <label class="sr-only" for="newsletter-email">
-                Email address for Kestrel newsletter
-              </label>
-              <input
-                class="newsletter-box__input"
-                id="newsletter-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                placeholder="Email"
-                required
-              />
-              <button type="submit" class="btn btn--accent newsletter-box__btn">
-                Subscribe to news
-              </button>
-            </form>
-          </div>
-
-          <div class="site-footer__bottom">
-            <p>&copy; 2026 Kestrel Digital. All Rights Reserved.</p>
-            <button type="button" id="open-privacy-btn">Privacy Policy</button>
-          </div>
-        </footer>
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Developed in Figma</th>
+                <th scope="col">Converted to Code</th>
+                <th scope="col">Verified Output</th>
+                <th scope="col">Jump</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-row" data-track="web" style="--project-accent: var(--accent-kestrel);">
+                <td>
+                  <div class="matrix-project"><span class="proj-dot" aria-hidden="true"></span>Kestrel Digital</div>
+                </td>
+                <td>Brand overhaul (277 color mutations), Logo &amp; Partner Component Sets, Style Sheet</td>
+                <td>Zero-dependency HTML5 &amp; CSS5 (<code>@layer</code>, <code>@container</code>, <code>:has()</code>, <code>oklch()</code>)</td>
+                <td>Live on GitHub Pages + Desktop &amp; Mobile QA</td>
+                <td><a class="matrix-link" href="#kestrel">Inspect</a></td>
+              </tr>
+              <tr class="matrix-row" data-track="android" style="--project-accent: var(--accent-stratos);">
+                <td>
+                  <div class="matrix-project"><span class="proj-dot" aria-hidden="true"></span>Stratos Weather</div>
+                </td>
+                <td>5-screen Material 3 Wireframe Blueprint + 12-slide Android Prototype (41 transitions)</td>
+                <td>Android Studio Kotlin 2.2 + Jetpack Compose M3 + Open-Meteo APIs + 4&times;2 Widget</td>
+                <td>Compiled <code>17.28 MB</code> Debug APK (SDK 36)</td>
+                <td><a class="matrix-link" href="#stratos">Inspect</a></td>
+              </tr>
+              <tr class="matrix-row" data-track="android web" style="--project-accent: var(--accent-derma);">
+                <td>
+                  <div class="matrix-project"><span class="proj-dot" aria-hidden="true"></span>DermaPulse India</div>
+                </td>
+                <td>16 Clinical Cerulean variables, reusable component kit, 37 screens &amp; 196 prototype links</td>
+                <td>29-screen Android Studio Compose app (&#8377; INR + UPI) + 360&times;800 HTML/CSS/JS Studio</td>
+                <td>Compiled <code>18.42 MB</code> APK + Live Wireflow App</td>
+                <td><a class="matrix-link" href="#dermapulse">Inspect</a></td>
+              </tr>
+              <tr class="matrix-row" data-track="web" style="--project-accent: var(--accent-tega);">
+                <td>
+                  <div class="matrix-project"><span class="proj-dot" aria-hidden="true"></span>Tega Sips</div>
+                </td>
+                <td>Mobile-first beverage storefront with 5 colour-coded flavour themes</td>
+                <td>HTML5 + CSS custom-property theme engine + interactive drink builder &amp; cart drawer</td>
+                <td>Responsive Desktop &amp; Mobile Web Storefront</td>
+                <td><a class="matrix-link" href="#tegasips">Inspect</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- ====================================================================
-         Interactive Native HTML5 <dialog> Modals
+         PROJECT 01 — KESTREL DIGITAL (FIGMA REBRAND -> LIVE HTML5 / CSS5)
          ==================================================================== -->
-    <!-- Service / Case Study Detail Modal -->
-    <dialog class="modal" id="detail-modal" aria-labelledby="detail-modal-title">
-      <div class="modal__inner">
-        <div class="modal__header">
-          <div>
-            <span class="heading-highlight">
-              <span class="heading-highlight__line t-h3" id="detail-modal-title">
-                Service Details
-              </span>
+    <article class="chapter" id="kestrel" data-track="web" style="--project-accent: var(--accent-kestrel); --project-accent-light: #fcd34d;">
+      <div class="container chapter-inner">
+        <header class="chapter-head">
+          <div class="chapter-intro">
+            <span class="handoff-pill">
+              <span>Figma Brand Redesign</span>
+              <span class="handoff-arrow" aria-hidden="true">-&gt;</span>
+              <span>HTML5 &amp; CSS5 Live Website</span>
             </span>
+            <h2>Kestrel Digital</h2>
+            <p>
+              Rebranded an existing community landing page directly inside Figma into a high-contrast B2B growth studio identity, then engineered the full responsive website in pure HTML5 and CSS5 and deployed it live on GitHub Pages.
+            </p>
           </div>
-          <button
-            type="button"
-            class="modal__close"
-            data-close-modal
-            aria-label="Close dialog"
-          >
-            &times;
-          </button>
+          <div class="chapter-actions">
+            <a class="btn btn-cobalt" href="./kestrel/" target="_blank" rel="noopener noreferrer">Open Live Website</a>
+            <a class="btn" href="https://www.figma.com/design/A1Pbo3o4XzeTB99l5LuLNb/Positivus-Landing-Page-Design--Community---Copy-?node-id=330-762" target="_blank" rel="noopener noreferrer">Open Figma Design</a>
+            <a class="btn" href="https://github.com/ramanujaganesh26/ramanujaganesh26.github.io" target="_blank" rel="noopener noreferrer">View GitHub Code</a>
+          </div>
+        </header>
+
+        <!-- 3-Step Handoff Explanation -->
+        <div class="handoff-strip-wrap">
+          <div class="handoff-strip">
+            <div class="handoff-step" style="--step-color: var(--accent-kestrel-ink);">
+              <span class="step-tag">Step 1 · Built in Figma</span>
+              <h3>Rebranded palette, logos &amp; styles</h3>
+              <p>Replaced the lime template across 277 color mutations with Midnight Navy, Solar Amber, and Swiss Cobalt, built new Logo and Partner Component Sets, and updated the Figma Style Sheet.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-cobalt);">
+              <span class="step-tag">Step 2 · Converted to HTML5 / CSS5</span>
+              <h3>Modular cascade layers &amp; native elements</h3>
+              <p>Coded from scratch using <code>@layer</code>, native CSS nesting, <code>@container</code>, <code>:has()</code>, <code>oklch()</code> tokens, exclusive <code>&lt;details name&gt;</code> accordions, and a native <code>&lt;dialog&gt;</code> quote modal.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-verified);">
+              <span class="step-tag">Step 3 · Deployed &amp; Verified</span>
+              <h3>Live GitHub Pages build</h3>
+              <p>Verified in headless Chromium across 1440px desktop and mobile viewports with zero old brand leftovers, then pushed live to <code>ramanujaganesh26.github.io/kestrel</code>.</p>
+            </div>
+          </div>
         </div>
-        <div class="modal__body" id="detail-modal-body"></div>
-        <div class="modal__actions">
-          <button
-            type="button"
-            class="btn btn--primary btn--compact"
-            id="detail-modal-cta"
-          >
-            Request a tailored quote
-          </button>
-          <button
-            type="button"
-            class="btn btn--outline btn--compact"
-            data-close-modal
-          >
-            Close
-          </button>
+
+        <!-- Palette Tokens -->
+        <div class="swatch-row" aria-label="Kestrel Digital color tokens">
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #0E1A2B;"></span><div><strong>Midnight Navy</strong><span>#0E1A2B</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #FFBE3B;"></span><div><strong>Solar Amber</strong><span>#FFBE3B</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #1F4BFF;"></span><div><strong>Swiss Cobalt</strong><span>#1F4BFF</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #EBF1F7;"></span><div><strong>Glacier Mist</strong><span>#EBF1F7</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #F8FAFC;"></span><div><strong>Porcelain</strong><span>#F8FAFC</span></div></div>
+        </div>
+
+        <!-- Side-by-Side Visual Proof -->
+        <div class="gallery-stage">
+          <div class="gallery-grid-2">
+            <figure class="exhibit">
+              <div class="exhibit-media" tabindex="0" role="button" data-lightbox="./assets/crop-positivus-before.png" data-title="Kestrel Digital — Before: Original Community Template">
+                <img src="./assets/crop-positivus-before.png" alt="Original lime-green Positivus community layout before rebranding" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Before — Starting Template</strong>
+                <span>Original lime-green layout</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit">
+              <div class="exhibit-media" tabindex="0" role="button" data-lightbox="./assets/crop-kestrel-after.png" data-title="Kestrel Digital — After: Rebranded directly in Figma">
+                <img src="./assets/crop-kestrel-after.png" alt="Rebranded Kestrel Digital design inside Figma with Navy, Solar Amber, and Swiss Cobalt" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Built in Figma — Rebranded Hero &amp; Services</strong>
+                <span>277 token updates &amp; custom partner marks</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery-grid-wide-phone">
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media" tabindex="0" role="button" data-lightbox="./assets/crop-kestrel-hero.png" data-title="Kestrel Digital — Converted Live HTML5 &amp; CSS5 Desktop (1440px)">
+                <img src="./assets/crop-kestrel-hero.png" alt="Live coded HTML5 and CSS5 desktop render of Kestrel Digital" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to HTML5 / CSS5 — Live Desktop (1440px)</strong>
+                <span>Running at ramanujaganesh26.github.io/kestrel</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media phone-stage" tabindex="0" role="button" data-lightbox="./assets/crop-kestrel-mobile.png" data-title="Kestrel Digital — Responsive CSS5 Mobile Viewport">
+                <img src="./assets/crop-kestrel-mobile.png" alt="Responsive mobile render of Kestrel Digital website" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to CSS5 — Mobile</strong>
+                <span>Container queries &amp; mobile drawer</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery-grid-2">
+            <figure class="exhibit">
+              <div class="exhibit-media fit-media" tabindex="0" role="button" data-lightbox="./assets/kestrel-figma-style.png" data-title="Kestrel Digital — Updated Figma Style Guide">
+                <img src="./assets/kestrel-figma-style.png" alt="Updated Kestrel Digital Figma typography and color style guide" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Built in Figma — Style Guide</strong>
+                <span>Bricolage Grotesque &amp; palette swatches</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media tall-window" tabindex="0" role="button" data-lightbox="./assets/crop-kestrel-team.png" data-title="Kestrel Digital — Live Coded Team Grid &amp; 5-Slide Carousel">
+                <img src="./assets/crop-kestrel-team.png" alt="Live coded Kestrel Digital team section and interactive testimonials carousel" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to HTML5 / JS — Team &amp; Carousel</strong>
+                <span>Duotone portraits &amp; interactive testimonials</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Exclusive HTML5 <details name> Code Traceability Panel -->
+        <div class="trace-panel">
+          <div class="trace-header">
+            <h3>Figma to HTML5/CSS5 file mapping</h3>
+            <span class="status-chip">Live on GitHub Pages</span>
+          </div>
+          <div class="trace-list">
+            <details class="trace-drawer" name="kestrel-trace" open>
+              <summary>
+                <span class="summary-pair">
+                  <span>Figma Style Frame &amp; Color Tokens</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>CSS5 Cascade &amp; Token Files</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Figma paint and type tokens map 1:1 into layered CSS custom properties using <code>oklch()</code> and <code>color-mix()</code> for accessible hover and focus states.</p>
+                <div class="file-pills">
+                  <span class="file-pill">css/main.css (@layer)</span>
+                  <span class="file-pill">css/tokens.css</span>
+                  <span class="file-pill">css/base.css</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="trace-drawer" name="kestrel-trace">
+              <summary>
+                <span class="summary-pair">
+                  <span>Figma Home Artboard &amp; Component Sets</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Semantic HTML5 &amp; Interactive Controls</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Static Figma process items, quote CTAs, and testimonial frames were converted into native HTML5 <code>&lt;details name&gt;</code> accordions, a <code>&lt;dialog&gt;</code> modal, and keyboard-accessible carousel controls.</p>
+                <div class="file-pills">
+                  <span class="file-pill">index.html</span>
+                  <span class="file-pill">css/components.css</span>
+                  <span class="file-pill">css/sections.css</span>
+                  <span class="file-pill">js/main.js</span>
+                  <span class="file-pill">assets/ (39 files)</span>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
-    </dialog>
+    </article>
 
-    <!-- Quick Consultation / Quote Request Modal -->
-    <dialog class="modal" id="quote-modal" aria-labelledby="quote-modal-title">
-      <div class="modal__inner">
-        <div class="modal__header">
-          <div>
-            <h2 class="heading-highlight t-h3" id="quote-modal-title">
-              <span class="heading-highlight__line">Book a consultation</span>
-            </h2>
+    <!-- ====================================================================
+         PROJECT 02 — STRATOS WEATHER (FIGMA 12-SLIDE PROTO -> ANDROID STUDIO)
+         ==================================================================== -->
+    <article class="chapter" id="stratos" data-track="android" style="--project-accent: var(--accent-stratos); --project-accent-light: #7dd3fc;">
+      <div class="container chapter-inner">
+        <header class="chapter-head">
+          <div class="chapter-intro">
+            <span class="handoff-pill">
+              <span>Figma 12-Slide Wireframe Prototype</span>
+              <span class="handoff-arrow" aria-hidden="true">-&gt;</span>
+              <span>Android Studio (Kotlin &amp; Compose M3)</span>
+            </span>
+            <h2>Stratos Weather</h2>
+            <p>
+              Re-architected a cluttered single-scroll weather template into a 5-screen Material 3 wireframe blueprint and 12-slide interactive Android Figma prototype, then built and compiled the runnable Kotlin Jetpack Compose Android Studio application.
+            </p>
           </div>
-          <button
-            type="button"
-            class="modal__close"
-            data-close-modal
-            aria-label="Close quote form"
-          >
-            &times;
-          </button>
+          <div class="chapter-actions">
+            <a class="btn btn-cobalt" href="https://www.figma.com/design/CVHhy2HdqgMJhyOWMvegJA/Live-Weather--Community---Copy---Copy-?node-id=5011-2" target="_blank" rel="noopener noreferrer">Play 12-Slide Prototype</a>
+            <a class="btn" href="https://www.figma.com/design/CVHhy2HdqgMJhyOWMvegJA/Live-Weather--Community---Copy---Copy-?node-id=5006-3" target="_blank" rel="noopener noreferrer">Inspect 5-Screen Wireframes</a>
+          </div>
+        </header>
+
+        <div class="handoff-strip-wrap">
+          <div class="handoff-strip">
+            <div class="handoff-step" style="--step-color: var(--accent-stratos);">
+              <span class="step-tag">Step 1 · UX Wireframes in Figma</span>
+              <h3>5-screen Material 3 architecture</h3>
+              <p>Broke up a dense 2895px scroll into 4 clear bottom-nav tabs (Today, 10-Day Forecast, Air &amp; Wind, Saved Cities) plus Settings, correcting broken units and duplicate icons.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-cobalt);">
+              <span class="step-tag">Step 2 · Interactive Prototype in Figma</span>
+              <h3>12 Android slides &amp; 41 wired flows</h3>
+              <p>Built 12 top-level 390&times;844 Material 3 Android screens with auto-advancing Splash, card drill-downs, back flows, settings toggles, and a 4&times;2 home screen widget.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-verified);">
+              <span class="step-tag">Step 3 · Converted to Android Studio</span>
+              <h3>Compiled Kotlin Compose APK</h3>
+              <p>Engineered in Kotlin 2.2 + Jetpack Compose M3 (AGP 9.1.1, Gradle 9.6.0, SDK 36) with live Open-Meteo Forecast/AQI/Geocoding APIs, custom Canvas visuals, and a verified 17.28 MB APK.</p>
+            </div>
+          </div>
         </div>
-        <form class="modal__body" id="quote-modal-form" novalidate>
-          <p>
-            Share a few quick details and a Kestrel strategy partner will send a
-            tailored audit and call slots within one business day.
-          </p>
-          <div class="field">
-            <label class="field__label" for="modal-name">Your name*</label>
-            <input
-              class="field__input"
-              id="modal-name"
-              name="name"
-              type="text"
-              placeholder="Alex Rivera"
-              required
-            />
-            <span class="field__error">Please enter your name.</span>
+
+        <div class="gallery-stage">
+          <figure class="exhibit">
+            <div class="exhibit-media fit-media" tabindex="0" role="button" data-lightbox="./assets/weather-wireframes.png" data-title="Stratos Weather — 5-Screen Material 3 Wireframe Blueprint in Figma">
+              <img src="./assets/weather-wireframes.png" alt="Stratos Weather 5-screen Material 3 wireframe blueprint designed in Figma" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Built in Figma — 5-Screen Wireframe Blueprint</strong>
+              <span>Information architecture &amp; 4-tab Material 3 navigation</span>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit-code">
+            <div class="exhibit-media fit-media" tabindex="0" role="button" data-lightbox="./assets/weather-proto-row1.png" data-title="Stratos Weather — Prototype Row 1: Splash, Today Dashboard, 10-Day &amp; 24-Hour Detail">
+              <img src="./assets/weather-proto-row1.png" alt="Stratos Weather 12-slide Android prototype Row 1 showing Splash, Today, 10-Day, and 24-Hour screens" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Built in Figma — Prototype Row 1 (Core Forecast Loop)</strong>
+              <span>Splash (1.8s) -&gt; Today Dashboard -&gt; 10-Day -&gt; 24-Hour Detail</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-grid-2">
+            <figure class="exhibit">
+              <div class="exhibit-media fit-media" tabindex="0" role="button" data-lightbox="./assets/weather-proto-row2.png" data-title="Stratos Weather — Prototype Row 2: Trends, AQI Ring, Wind Compass &amp; UV Index">
+                <img src="./assets/weather-proto-row2.png" alt="Stratos Weather prototype Row 2 covering Trends, Air Quality gauge, Wind compass, and UV index" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Built in Figma — Prototype Row 2 (Telemetry)</strong>
+                <span>Temperature curve, AQI ring, wind compass &amp; UV scale</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit">
+              <div class="exhibit-media fit-media" tabindex="0" role="button" data-lightbox="./assets/weather-proto-row3.png" data-title="Stratos Weather — Prototype Row 3: Daylight Arc, Saved Cities, Settings &amp; 4×2 Widget">
+                <img src="./assets/weather-proto-row3.png" alt="Stratos Weather prototype Row 3 covering Solar arc, Saved cities, Settings, and 4x2 Android widget" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Built in Figma — Prototype Row 3 (Cities &amp; Widget)</strong>
+                <span>Solar arc, geocoding search, units &amp; 4&times;2 Android widget</span>
+              </figcaption>
+            </figure>
           </div>
-          <div class="field">
-            <label class="field__label" for="modal-email">Work email*</label>
-            <input
-              class="field__input"
-              id="modal-email"
-              name="email"
-              type="email"
-              placeholder="alex@company.com"
-              required
-            />
-            <span class="field__error">Please enter a valid email address.</span>
+        </div>
+
+        <div class="trace-panel">
+          <div class="trace-header">
+            <h3>Figma slides to Android Studio Kotlin mapping</h3>
+            <span class="status-chip">app-debug.apk · 17.28 MB · BUILD SUCCESSFUL</span>
           </div>
-          <div class="field">
-            <label class="field__label" for="modal-topic">Focus area</label>
-            <select class="field__select" id="modal-topic" name="topic">
-              <option value="Strategy Consultation">Strategy Consultation</option>
-              <option value="Search Engine Optimization">
-                Search Engine Optimization (SEO)
-              </option>
-              <option value="Pay-Per-Click Advertising">
-                Pay-Per-Click Advertising (PPC)
-              </option>
-              <option value="Social Media Marketing">
-                Social Media Marketing
-              </option>
-              <option value="Email Marketing">Email Marketing</option>
-              <option value="Content Creation">Content Creation</option>
-              <option value="Analytics and Tracking">
-                Analytics and Tracking
-              </option>
-              <option value="General Inquiry">General Inquiry</option>
-            </select>
+          <div class="trace-list">
+            <details class="trace-drawer" name="stratos-trace" open>
+              <summary>
+                <span class="summary-pair">
+                  <span>Slides 01–04 (Splash, Today, 10-Day &amp; 24-Hour)</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Compose Navigation &amp; Forecast Screens</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Converted the 4-tab Material 3 navigation shell, atmospheric Today card, hourly timeline, and 10-day forecast into idiomatic Jetpack Compose screens backed by an MVVM ViewModel.</p>
+                <div class="file-pills">
+                  <span class="file-pill">StratosApp.kt</span>
+                  <span class="file-pill">TodayScreen.kt</span>
+                  <span class="file-pill">ForecastScreen.kt</span>
+                  <span class="file-pill">WeatherViewModel.kt</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="trace-drawer" name="stratos-trace">
+              <summary>
+                <span class="summary-pair">
+                  <span>Slides 05–09 (Trends, AQI Ring, Wind Compass, UV &amp; Solar Arc)</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Custom Jetpack Compose Canvas Charts</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Hand-coded every data visualization drawn in Figma directly with Compose <code>Canvas</code>: smooth Bezier temperature splines, US AQI circular gauge, directional wind rose, and live solar arc.</p>
+                <div class="file-pills">
+                  <span class="file-pill">AtmosphereScreen.kt</span>
+                  <span class="file-pill">WeatherVisuals.kt</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="trace-drawer" name="stratos-trace">
+              <summary>
+                <span class="summary-pair">
+                  <span>Slides 10–12 (City Search, Settings &amp; 4&times;2 Widget)</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Open-Meteo APIs &amp; Android AppWidget</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Connected live keyless Open-Meteo Forecast, Air Quality, and Worldwide Geocoding endpoints with automatic offline fallback, persistent unit preferences, and a native 4&times;2 Android home-screen widget.</p>
+                <div class="file-pills">
+                  <span class="file-pill">CitiesScreen.kt</span>
+                  <span class="file-pill">WeatherRepository.kt</span>
+                  <span class="file-pill">StratosWeatherWidgetProvider.kt</span>
+                  <span class="file-pill">StratosWeatherAndroid/</span>
+                </div>
+              </div>
+            </details>
           </div>
-          <div class="modal__actions">
-            <button type="submit" class="btn btn--primary btn--compact">
-              Request free consultation
-            </button>
-            <button
-              type="button"
-              class="btn btn--outline btn--compact"
-              data-close-modal
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
+        </div>
       </div>
-    </dialog>
+    </article>
 
-    <!-- Privacy Policy Modal -->
-    <dialog class="modal" id="privacy-modal" aria-labelledby="privacy-title">
-      <div class="modal__inner">
-        <div class="modal__header">
-          <h2 class="heading-highlight t-h3" id="privacy-title">
-            <span class="heading-highlight__line">Privacy Policy</span>
-          </h2>
-          <button
-            type="button"
-            class="modal__close"
-            data-close-modal
-            aria-label="Close privacy policy"
-          >
-            &times;
-          </button>
+    <!-- ====================================================================
+         PROJECT 03 — DERMAPULSE INDIA (FIGMA 37-SCREEN SYSTEM -> ANDROID & STUDIO)
+         ==================================================================== -->
+    <article class="chapter" id="dermapulse" data-track="android web" style="--project-accent: var(--accent-derma); --project-accent-light: #67e8f9;">
+      <div class="container chapter-inner">
+        <header class="chapter-head">
+          <div class="chapter-intro">
+            <span class="handoff-pill">
+              <span>Figma 37-Screen System &amp; Wirepipelines</span>
+              <span class="handoff-arrow" aria-hidden="true">-&gt;</span>
+              <span>Android Studio Compose APK &amp; Web Studio</span>
+            </span>
+            <h2>DermaPulse India</h2>
+            <p>
+              Rebuilt a static dermatology UI kit into a localized Clinical Cerulean Figma design system with 16 variables, 6 visual wirepipelines, and 196 clickable links — then shipped both a native Android Studio Jetpack Compose app and an interactive 360&times;800 HTML/CSS/JS prototype studio.
+            </p>
+          </div>
+          <div class="chapter-actions">
+            <a class="btn btn-cobalt" href="https://www.figma.com/design/QLi8T9TlL8XugwP5VEo9vI/Medical-Health-Mobile-App-Dermatology-App-Ui-Kit-Doctor-Mobile-App--Community---Copy-?node-id=3003-2" target="_blank" rel="noopener noreferrer">Open Figma Wirepipelines</a>
+            <a class="btn" href="./DermaPulse/" target="_blank" rel="noopener noreferrer">Launch Web Studio</a>
+          </div>
+        </header>
+
+        <div class="handoff-strip-wrap">
+          <div class="handoff-strip">
+            <div class="handoff-step" style="--step-color: var(--accent-derma);">
+              <span class="step-tag">Step 1 · Built in Figma</span>
+              <h3>16 variables &amp; 37 connected screens</h3>
+              <p>Created a Clinical Cerulean variable collection, reusable component shelf, and 6 horizontal user-journey wirepipelines with 196 live prototype links localized for Indian dermatology care.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-cobalt);">
+              <span class="step-tag">Step 2 · Converted to Web &amp; Android</span>
+              <h3>Dual-platform 1:1 token parity</h3>
+              <p>Mirrored every Figma variable directly into <code>DermaPulse/css/tokens.css</code> for a 29-route interactive web studio and into Jetpack Compose themes with bundled League Spartan fonts.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-verified);">
+              <span class="step-tag">Step 3 · Localized &amp; Verified</span>
+              <h3>&#8377; INR, UPI &amp; 18.42 MB Debug APK</h3>
+              <p>Full appointment booking, cancellation, doctor chat, and &#8377;1,200 UPI/RuPay review flows verified across both the interactive browser studio and compiled Android APK.</p>
+            </div>
+          </div>
         </div>
-        <div class="modal__body">
-          <p>
-            Kestrel Digital respects your privacy. Contact form entries and
-            newsletter emails are used solely to respond to your inquiry or
-            deliver growth briefings you explicitly opt into.
-          </p>
-          <p>
-            We never sell, rent, or broker client contact data to third parties.
-            You may request deletion of your contact details at any time by
-            writing to <strong>hello@kestreldigital.co</strong>.
-          </p>
+
+        <div class="swatch-row" aria-label="DermaPulse color tokens">
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #0F768A;"></span><div><strong>Clinical Cerulean</strong><span>--dp-primary</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #062C35;"></span><div><strong>Deep Cerulean</strong><span>--dp-primary-deep</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #D2ECF1;"></span><div><strong>Card Tint</strong><span>--dp-card-tint</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #F1F7F9;"></span><div><strong>Clinical Canvas</strong><span>--dp-canvas</span></div></div>
+          <div class="swatch"><span class="swatch-chip" style="--swatch-color: #0E8A6A;"></span><div><strong>Success</strong><span>--dp-success</span></div></div>
         </div>
-        <div class="modal__actions">
-          <button
-            type="button"
-            class="btn btn--primary btn--compact"
-            data-close-modal
-          >
-            Got it
-          </button>
+
+        <div class="gallery-stage">
+          <figure class="exhibit">
+            <div class="exhibit-media fit-media" tabindex="0" role="button" data-lightbox="./assets/dermapulse-figma-components.png" data-title="DermaPulse — Reusable Figma Component Library">
+              <img src="./assets/dermapulse-figma-components.png" alt="DermaPulse reusable Figma component shelf including logo variants, buttons, time slots, and bottom navigation" loading="lazy" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Built in Figma — Reusable Component Kit</strong>
+              <span>Logo variants, CTA buttons, time slot pills &amp; floating tab bar</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-grid-3">
+            <figure class="exhibit">
+              <div class="exhibit-media phone-stage" tabindex="0" role="button" data-lightbox="./assets/dermapulse-figma-home-in.png" data-title="DermaPulse India — Figma Home Dashboard">
+                <img src="./assets/dermapulse-figma-home-in.png" alt="DermaPulse India Home Dashboard designed in Figma" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Figma — Home Dashboard</strong>
+                <span>Localized Indian specialists</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit">
+              <div class="exhibit-media phone-stage" tabindex="0" role="button" data-lightbox="./assets/dermapulse-figma-review-in.png" data-title="DermaPulse India — INR &amp; UPI Checkout Summary">
+                <img src="./assets/dermapulse-figma-review-in.png" alt="DermaPulse India booking review summary with INR pricing and UPI payment" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Figma — &#8377; INR &amp; UPI Checkout</strong>
+                <span>Dr. Meera Nair, M.D. · &#8377;1,200</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit">
+              <div class="exhibit-media phone-stage" tabindex="0" role="button" data-lightbox="./assets/dermapulse-figma-success.png" data-title="DermaPulse India — Confirmation Screen">
+                <img src="./assets/dermapulse-figma-success.png" alt="DermaPulse booking confirmation screen" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Figma — Confirmation State</strong>
+                <span>Booking verified state</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery-grid-2">
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media" tabindex="0" role="button" data-lightbox="./assets/dermapulse-studio.png" data-title="DermaPulse — Converted Live 360×800 Interactive Web Studio">
+                <img src="./assets/dermapulse-studio.png" alt="DermaPulse live coded 360x800 interactive mobile web studio" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to HTML/CSS/JS — Live 360&times;800 Studio</strong>
+                <span>Interactive booking, chat, search &amp; route switcher</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media" tabindex="0" role="button" data-lightbox="./assets/dermapulse-wireflow.png" data-title="DermaPulse — Live 6-Pipeline Wireflow Architecture Board">
+                <img src="./assets/dermapulse-wireflow.png" alt="DermaPulse live coded wirepipeline board displaying all 6 clinical user flows" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to Code — Live 6-Pipeline Flow Map</strong>
+                <span>29 interactive clinical routes synced with Figma</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="trace-panel">
+          <div class="trace-header">
+            <h3>Figma wirepipelines to Android Studio &amp; Web Studio mapping</h3>
+            <span class="status-chip">29 Compose Screens · 18.42 MB APK</span>
+          </div>
+          <div class="trace-list">
+            <details class="trace-drawer" name="derma-trace" open>
+              <summary>
+                <span class="summary-pair">
+                  <span>6 Figma User Pipelines (37 Screens · 196 Links)</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Interactive HTML/CSS/JS Prototype Studio</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Implemented Onboarding &amp; Biometric Auth, Specialist Discovery, Slot Intake &amp; UPI Payment, Appointments, Doctor Chat, and Profile Support in a clickable 360&times;800 browser studio synced 1:1 with the Figma variable palette.</p>
+                <div class="file-pills">
+                  <span class="file-pill">DermaPulse/index.html</span>
+                  <span class="file-pill">DermaPulse/css/tokens.css</span>
+                  <span class="file-pill">DermaPulse/css/app.css</span>
+                  <span class="file-pill">DermaPulse/js/data.js</span>
+                  <span class="file-pill">DermaPulse/js/app.js</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="trace-drawer" name="derma-trace">
+              <summary>
+                <span class="summary-pair">
+                  <span>Figma Component Shelf &amp; Localized INR Screens</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Native Kotlin Jetpack Compose Android APK</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Translated across 5 modular Jetpack Compose screen packs with bundled League Spartan fonts, custom Android Vector Drawables, &#8377; INR formatting, and zero-warning Gradle APK output.</p>
+                <div class="file-pills">
+                  <span class="file-pill">AndroidStudioProjects/DermaPulse/</span>
+                  <span class="file-pill">Kotlin 2.2 + Compose BOM</span>
+                  <span class="file-pill">18.42 MB Debug APK</span>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
-    </dialog>
+    </article>
 
-    <!-- Live Toast Feedback -->
-    <div class="toast" id="toast" role="status" aria-live="polite">
-      <span class="toast__dot" aria-hidden="true"></span>
-      <span class="toast__text" id="toast-text"></span>
+    <!-- ====================================================================
+         PROJECT 04 — TEGA SIPS (DYNAMIC FLAVOUR STOREFRONT IN HTML5 / CSS / JS)
+         ==================================================================== -->
+    <article class="chapter" id="tegasips" data-track="web" style="--project-accent: var(--accent-tega); --project-accent-light: #f9a8d4;">
+      <div class="container chapter-inner">
+        <header class="chapter-head">
+          <div class="chapter-intro">
+            <span class="handoff-pill">
+              <span>Mobile-First Concept</span>
+              <span class="handoff-arrow" aria-hidden="true">-&gt;</span>
+              <span>Dynamic-Theme HTML5 / CSS / JS Storefront</span>
+            </span>
+            <h2>Tega Sips</h2>
+            <p>
+              Interactive cold-beverage storefront built around five bold flavour themes that re-theme the entire interface smoothly via CSS custom properties, paired with a live drink customiser and slide-out order cart.
+            </p>
+          </div>
+          <div class="chapter-actions">
+            <a class="btn btn-cobalt" href="./TegaSips/" target="_blank" rel="noopener noreferrer">Launch Tega Sips Store</a>
+          </div>
+        </header>
+
+        <div class="handoff-strip-wrap">
+          <div class="handoff-strip">
+            <div class="handoff-step" style="--step-color: var(--accent-tega);">
+              <span class="step-tag">Step 1 · Visual Theme System</span>
+              <h3>5 flavour-driven palettes</h3>
+              <p>Authored distinct flavour tokens (<code>--flavour</code>, <code>--flavour-deep</code>, <code>--flavour-light</code>) paired with Anton display lettering and Manrope UI copy.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-cobalt);">
+              <span class="step-tag">Step 2 · Interactive Engineering</span>
+              <h3>Live builder &amp; cart drawer</h3>
+              <p>Implemented an interactive carousel hero, milk and topping customiser, SVG drink illustrations, and accessible slide-over shopping bag in zero-dependency HTML/CSS/JS.</p>
+            </div>
+            <div class="handoff-step" style="--step-color: var(--accent-verified);">
+              <span class="step-tag">Step 3 · Responsive QA</span>
+              <h3>Desktop &amp; mobile verified</h3>
+              <p>Checked sticky theme-adaptive header, focus-visible rings, and touch controls across both widescreen desktop and compact mobile layouts.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-grid-wide-phone">
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media fit-media" style="background: #7c2241; padding: 0;" tabindex="0" role="button" data-lightbox="./assets/tegasips-desktop.png" data-title="Tega Sips — Live Desktop Storefront (Strawberry Cloud Theme)">
+                <img src="./assets/tegasips-desktop.png" alt="Tega Sips live desktop storefront showing Strawberry Cloud flavour theme" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to HTML5 / CSS — Desktop Storefront</strong>
+                <span>5 dynamic flavour themes &amp; SVG cup artwork</span>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit exhibit-code">
+              <div class="exhibit-media phone-stage" tabindex="0" role="button" data-lightbox="./assets/tegasips-mobile.png" data-title="Tega Sips — Responsive Mobile Storefront">
+                <img src="./assets/tegasips-mobile.png" alt="Tega Sips responsive mobile storefront view" loading="lazy" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
+              <figcaption>
+                <strong>Converted to CSS — Mobile</strong>
+                <span>Touch carousel &amp; quick-add controls</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="trace-panel">
+          <div class="trace-header">
+            <h3>Tega Sips codebase architecture</h3>
+            <span class="status-chip">Single-Bundle Zero-Dependency Storefront</span>
+          </div>
+          <div class="trace-list">
+            <details class="trace-drawer" name="tega-trace" open>
+              <summary>
+                <span class="summary-pair">
+                  <span>Flavour Token System &amp; Custom Drink Builder</span>
+                  <span class="summary-arrow" aria-hidden="true">-&gt;</span>
+                  <span>Dynamic CSS Variables &amp; Cart State</span>
+                </span>
+                <span class="summary-chevron" aria-hidden="true">v</span>
+              </summary>
+              <div class="trace-body">
+                <p>Swiping between flavours updates root CSS custom properties with smooth easing while synchronizing the drink customiser, SVG cup artwork, and live GBP cart drawer.</p>
+                <div class="file-pills">
+                  <span class="file-pill">TegaSips/index.html</span>
+                  <span class="file-pill">Dynamic --flavour Tokens</span>
+                  <span class="file-pill">Accessible Cart Drawer</span>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         HTML5 & CSS5 + ANDROID TECH STACK SUMMARY
+         ==================================================================== -->
+    <section class="stack-section" id="stack">
+      <div class="container">
+        <div class="stack-head">
+          <h2>Core design and engineering stack</h2>
+          <p>Built cleanly without bloated frameworks — this portfolio itself runs on the same HTML5 &amp; CSS5 architecture showcased inside it.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Figma Design &amp; Prototyping</h3>
+            <ul>
+              <li>Variable collections with semantic scopes &amp; code syntax</li>
+              <li>Auto-layout component sets, variants &amp; style guides</li>
+              <li>Information architecture &amp; Material 3 wireframes</li>
+              <li>Multi-flow interactive prototypes &amp; visual wirepipelines</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>HTML5 &amp; Modern CSS5</h3>
+            <ul>
+              <li>Cascade <code>@layer</code>, native CSS nesting &amp; <code>@property</code></li>
+              <li><code>@container</code> queries &amp; zero-JS <code>:has()</code> interactive filtering</li>
+              <li>Perceptual <code>oklch()</code> &amp; <code>color-mix()</code> token scales</li>
+              <li>Native HTML5 <code>&lt;dialog&gt;</code>, exclusive <code>&lt;details name&gt;</code> &amp; scroll progress</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Android Studio &amp; Jetpack Compose</h3>
+            <ul>
+              <li>Kotlin 2.2 &amp; Jetpack Compose Material 3 UI architecture</li>
+              <li>Custom Compose <code>Canvas</code> charts, gauges &amp; vector icons</li>
+              <li>Live REST APIs (Open-Meteo), offline fallback &amp; AppWidgets</li>
+              <li>Zero-warning Gradle builds &amp; verified debug APKs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2>Ramanuja Ganesh K</h2>
+          <p>Figma Design Systems · HTML5 &amp; CSS5 Web Engineering · Android Studio (Kotlin / Jetpack Compose)</p>
+        </div>
+        <div class="footer-actions">
+          <a class="btn btn-cobalt" href="./kestrel/" target="_blank" rel="noopener noreferrer">Live Kestrel Website</a>
+          <a class="btn" href="https://github.com/ramanujaganesh26/ramanujaganesh26.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="#top">Back to top</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built natively with semantic HTML5 and modular CSS5 (@layer, @container, :has(), oklch, scroll-driven progress).</span>
+        <span>Kestrel Digital · Stratos Weather · DermaPulse India · Tega Sips</span>
+      </div>
     </div>
-  </body>
+  </footer>
+
+  <!-- Native HTML5 <dialog> Lightbox Modal -->
+  <dialog class="lightbox" id="lightboxDialog" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightboxTitle">Preview</span>
+      <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="Enlarged portfolio exhibit" />
+    </div>
+  </dialog>
+
+  <script src="./js/main.js" defer></script>
+</body>
 </html>

@@ -1,22 +1,22 @@
 /* ==========================================================================
-   Kestrel Digital — Modern CSS Architecture (CSS4 / CSS5)
-   Cascade Layer Order: reset → tokens → base → layout → components → sections → utilities
+   Portfolio Entry Stylesheet — Modern CSS5 Cascade Architecture
+   Order: @layer declaration -> @import modules -> @property definitions
    ========================================================================== */
 
-@layer reset, tokens, base, layout, components, sections, utilities;
+@layer reset, tokens, base, components, sections;
 
-@import url("./tokens.css") layer(tokens);
-@import url("./base.css");
-@import url("./components.css") layer(components);
-@import url("./sections.css") layer(sections);
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./components.css" layer(components);
+@import "./sections.css" layer(sections);
 
-@property --hero-float-offset {
-  syntax: "<length>";
+@property --progress-scale {
+  syntax: "<number>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 
-@property --badge-glow {
+@property --card-glow {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;

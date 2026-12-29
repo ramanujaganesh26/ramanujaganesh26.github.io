@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tega Sips — Bold Cold Drinks, Layered Fresh</title>
+  <meta name="description" content="Tega Sips online drink store — swipe through five bold iced flavours, customise your milk and toppings, and build your order." />
+  <meta name="theme-color" content="#c4466c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ======================================================================
+       TEGA SIPS — Mobile-First Design Tokens & Smooth Flavour Theme System
+       ====================================================================== */
+    :root {
+      --flavour: #c4466c;
+      --flavour-deep: #6f1b38;
+      --flavour-light: #f7bfd0;
+      --cream: #faf6f2;
+      --white: #ffffff;
+      --ink: #181214;
+      --ink-muted: #55484c;
+      --border: #e6dcd4;
+      --font-display: 'Anton', Impact, sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+      --theme-dur: 0.65s;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px var(--flavour-deep);
+    }
+
+    .light-surface :focus-visible,
+    .cart-drawer :focus-visible {
+      outline: 3px solid var(--flavour-deep);
+      outline-offset: 3px;
+      box-shadow: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.96;
+      font-weight: 400;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ======================================================================
+       Sticky Theme-Adaptive Header
+       ====================================================================== */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 90;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      background: color-mix(in srgb, var(--flavour-deep) 34%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color var(--theme-dur) var(--ease-out), box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: color-mix(in srgb, var(--flavour-deep) 92%, #000 8%);
+      box-shadow: 0 10px 30px rgba(24, 18, 20, 0.22);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      min-height: 44px;
+      padding: 4px 2px;
+    }
+
+    .brand-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--flavour-deep);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      transition: color var(--theme-dur) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .brand-word {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 4px;
+      position: relative;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 2px;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease-out);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 8px 14px 8px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--flavour-deep);
+      font-size: 14px;
+      font-weight: 800;
+      transition: color var(--theme-dur) var(--ease-out), transform 0.18s var(--ease-out);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .cart-trigger:hover {
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--flavour-deep);
+      color: var(--white);
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background-color var(--theme-dur) var(--ease-out);
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+    }
+
+    .mobile-nav-panel {
+      position: fixed;
+      inset: 70px 0 auto 0;
+      z-index: 88;
+      background: var(--flavour-deep);
+      padding: 16px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s var(--ease-out), opacity 0.24s ease, background-color var(--theme-dur) var(--ease-out);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mobile-nav-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-panel a {
+      color: var(--white);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 26px;
+      padding: 10px 8px;
+      border-radius: 12px;
+    }
+
+    /* ======================================================================
+       Full-Screen Swipeable Flavour Carousel Hero
+       ====================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 86px 20px 26px;
+      background-color: var(--flavour);
+      background-image: radial-gradient(circle at 50% 42%, var(--flavour) 0%, var(--flavour-deep) 92%);
+      color: var(--white);
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      transition: background-color var(--theme-dur) var(--ease-out);
+    }
+
+    /* Smooth colour wash overlay on flavour transition */
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.14) 0%, transparent 56%);
+      pointer-events: none;
+    }
+
+    /* Giant Faded Flavour Word */
+    .hero-bg-word {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg-word span {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(112px, 28vw, 350px);
+      line-height: 0.85;
+      color: rgba(255, 255, 255, 0.13);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: transform 0.65s var(--ease-out), opacity 0.45s ease;
+    }
+
+    .hero-bg-word span.word-pop {
+      animation: wordSlide 0.55s var(--ease-out);
+    }
+
+    @keyframes wordSlide {
+      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Floating Parallax Ingredients */
+    .hero-ingredients {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .float-ing {
+      position: absolute;
+      width: clamp(64px, 16vw, 118px);
+      height: clamp(64px, 16vw, 118px);
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+
+    .float-ing img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.24));
+    }
+
+    .float-ing.burst {
+      animation: ingBurst 0.68s var(--ease-spring) both;
+    }
+
+    .float-ing:nth-child(1) { top: 15%; left: 5%;  animation-delay: 0.02s; }
+    .float-ing:nth-child(2) { top: 18%; right: 6%; animation-delay: 0.08s; }
+    .float-ing:nth-child(3) { bottom: 26%; left: 7%; animation-delay: 0.12s; }
+    .float-ing:nth-child(4) { bottom: 24%; right: 7%; animation-delay: 0.16s; }
+
+    @keyframes ingBurst {
+      0%   { opacity: 0; transform: translate(var(--bx, 0px), var(--by, 0px)) scale(0.25) rotate(var(--br, -30deg)); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg)); }
+    }
+
+    /* Center Stage Cup */
+    .hero-stage {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 16px 0 8px;
+    }
+
+    .hero-cup-glow {
+      position: absolute;
+      width: clamp(230px, 56vw, 390px);
+      height: clamp(230px, 56vw, 390px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-cup-wrap {
+      position: relative;
+      width: clamp(235px, 60vw, 350px);
+      aspect-ratio: 260 / 360;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-cup-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.34));
+      will-change: transform, opacity;
+    }
+
+    .hero-cup-img.enter-next {
+      animation: cupFromRight 0.58s var(--ease-spring) both;
+    }
+
+    .hero-cup-img.enter-prev {
+      animation: cupFromLeft 0.58s var(--ease-spring) both;
+    }
+
+    @keyframes cupFromRight {
+      0%   { opacity: 0; transform: translateX(115px) rotate(11deg) scale(0.92); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes cupFromLeft {
+      0%   { opacity: 0; transform: translateX(-115px) rotate(-11deg) scale(0.92); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+    }
+
+    /* Arrow Buttons */
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .hero-arrow:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .hero-arrow--prev { left: 12px; }
+    .hero-arrow--next { right: 12px; }
+
+    /* Round Flavour Thumbnails */
+    .hero-thumbs {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 4px auto 18px;
+    }
+
+    .flavour-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      transition: transform 0.26s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .flavour-thumb img {
+      width: 28px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .flavour-thumb[aria-pressed="true"] {
+      transform: scale(1.16);
+      border-color: var(--white);
+      border-width: 3px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Minimal Hero Bottom Bar: Flavour Name (bottom left) + Add Button w/ Price (bottom right) */
+    .hero-bottom {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-flavour-name {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(36px, 9.5vw, 68px);
+      line-height: 0.92;
+      color: var(--white);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-add-btn {
+      flex-shrink: 0;
+      min-height: 52px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--flavour-deep);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(18px, 4.4vw, 22px);
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+      transition: color var(--theme-dur) var(--ease-out), transform 0.2s var(--ease-spring);
+    }
+
+    .hero-add-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .hero-add-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ======================================================================
+       Scroll Reveal Animation
+       ====================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======================================================================
+       Section 1: Make It Yours Customizer
+       ====================================================================== */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--flavour-deep);
+      transition: color var(--theme-dur) var(--ease-out);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: clamp(38px, 9vw, 58px);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .builder-preview {
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 38%, var(--flavour) 0%, var(--flavour-deep) 95%);
+      padding: 28px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+      transition: background-color var(--theme-dur) var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .builder-cup-img {
+      width: clamp(195px, 50vw, 250px);
+      aspect-ratio: 260 / 360;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.3));
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .builder-cup-img.is-large {
+      transform: scale(1.06);
+    }
+
+    .builder-summary-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .builder-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .opt-group-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--flavour-deep);
+      margin-bottom: 9px;
+      display: block;
+      transition: color var(--theme-dur) var(--ease-out);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .opt-chip {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .opt-chip:hover {
+      border-color: var(--flavour);
+    }
+
+    .opt-chip[aria-pressed="true"] {
+      background: var(--flavour-deep);
+      border-color: var(--flavour-deep);
+      color: var(--white);
+    }
+
+    .builder-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding-top: 6px;
+    }
+
+    .live-price {
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1;
+      color: var(--flavour-deep);
+      transition: color var(--theme-dur) var(--ease-out);
+    }
+
+    .primary-cta {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--flavour);
+      color: var(--white);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      transition: background-color var(--theme-dur) var(--ease-out), transform 0.18s var(--ease-spring);
+      box-shadow: 0 12px 24px rgba(24, 18, 20, 0.14);
+    }
+
+    .primary-cta:hover {
+      background: var(--flavour-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ======================================================================
+       Section 2: Scrolling Flavour Marquee
+       ====================================================================== */
+    .marquee-band {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 18px 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(24px, 5vw, 34px);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .marquee-star {
+      font-size: 20px;
+      color: var(--flavour-light);
+      transition: color var(--theme-dur) var(--ease-out);
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ======================================================================
+       Section 3: Menu — Large Coloured Card Per Flavour (Cup Tilts on Hover)
+       ====================================================================== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .menu-card {
+      border-radius: 28px;
+      padding: 24px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px rgba(24, 18, 20, 0.16);
+    }
+
+    .menu-cup-stage {
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 20px;
+      padding: 18px 12px 10px;
+      display: grid;
+      place-items: center;
+      min-height: 230px;
+    }
+
+    .menu-cup-img {
+      width: 158px;
+      aspect-ratio: 260 / 360;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.28));
+      transition: transform 0.36s var(--ease-spring);
+    }
+
+    .menu-card:hover .menu-cup-img {
+      transform: rotate(-8deg) scale(1.06) translateY(-6px);
+    }
+
+    .menu-card-title {
+      font-size: 30px;
+      color: var(--white);
+    }
+
+    .menu-card-desc {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.92);
+      flex: 1;
+    }
+
+    .menu-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .menu-card-price {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .menu-add-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.18s var(--ease-spring);
+    }
+
+    .menu-add-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* ======================================================================
+       Section 4: Ingredients — Numbered Cards with Floating Images
+       ====================================================================== */
+    .ingredients-section {
+      background: var(--white);
+    }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .ing-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s var(--ease-out);
+    }
+
+    .ing-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent, var(--flavour));
+    }
+
+    .ing-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ing-num {
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .ing-float-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(24, 18, 20, 0.14));
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    .ing-card:nth-child(even) .ing-float-img {
+      animation-delay: -2.1s;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    .ing-name {
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .ing-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* ======================================================================
+       Section 5: Our Story
+       ====================================================================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .story-visual {
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 40%, var(--flavour) 0%, var(--flavour-deep) 95%);
+      padding: 36px 24px;
+      display: grid;
+      place-items: center;
+      transition: background-color var(--theme-dur) var(--ease-out);
+    }
+
+    .story-cup-img {
+      width: clamp(200px, 54vw, 270px);
+      aspect-ratio: 260 / 360;
+      object-fit: contain;
+      transform: rotate(5deg);
+      filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.3));
+    }
+
+    .story-lead {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      margin: 14px 0 22px;
+      max-width: 560px;
+    }
+
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 480px;
+    }
+
+    .stat-pill {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--flavour-deep);
+      transition: color var(--theme-dur) var(--ease-out);
+    }
+
+    .stat-pill span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* ======================================================================
+       Section 6: Standard Shopify Store Footer
+       ====================================================================== */
+    .site-footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 52px 0 34px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .perk-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .perk-card h3 {
+      font-size: 18px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .perk-card p {
+      font-size: 13px;
+      color: #c8bcc0;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      max-width: 420px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-size: 14px;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #c5b8bc;
+    }
+
+    .newsletter-form button {
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--flavour);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      transition: background-color var(--theme-dur) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .newsletter-status {
+      font-size: 13px;
+      color: var(--flavour-light);
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .footer-col h4 {
+      font-size: 19px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      font-size: 14px;
+      color: #c8bcc0;
+      padding: 3px 0;
+      display: inline-block;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .payment-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: #b7aaaf;
+    }
+
+    /* ======================================================================
+       Slide-In Cart Drawer & Toast
+       ====================================================================== */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(24, 18, 20, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .cart-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      z-index: 130;
+      width: min(410px, 100vw);
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.34s var(--ease-out);
+      box-shadow: -16px 0 42px rgba(24, 18, 20, 0.25);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: 20px 22px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-close {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #ece3db;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-item-thumb {
+      width: 54px;
+      height: 68px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+
+    .cart-item-thumb img {
+      width: 40px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .cart-item-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 2px 0 6px;
+    }
+
+    .cart-remove-btn {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--flavour-deep);
+      padding: 4px 0;
+    }
+
+    .cart-item-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .cart-foot {
+      padding: 18px 22px 24px;
+      border-top: 1.5px solid var(--border);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .demo-checkout-banner {
+      display: none;
+      background: color-mix(in srgb, var(--flavour) 12%, var(--white));
+      border: 1.5px solid var(--flavour);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--flavour-deep);
+    }
+
+    .demo-checkout-banner.visible {
+      display: block;
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-total-val {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--ink);
+    }
+
+    .cart-checkout-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 999px;
+      background: var(--flavour);
+      color: var(--white);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      transition: background-color var(--theme-dur) var(--ease-out);
+    }
+
+    .cart-checkout-btn:hover {
+      background: var(--flavour-deep);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 150;
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.32s var(--ease-spring), opacity 0.24s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* ======================================================================
+       Responsive Breakpoints (Mobile First -> Tablet -> Desktop)
+       ====================================================================== */
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+      .mobile-nav-panel { display: none; }
+      .hero { padding: 96px 40px 36px; }
+      .hero-arrow { width: 54px; height: 54px; }
+      .hero-arrow--prev { left: 28px; }
+      .hero-arrow--next { right: 28px; }
+      .float-ing:nth-child(1) { top: 18%; left: 13%; }
+      .float-ing:nth-child(2) { top: 20%; right: 13%; }
+      .float-ing:nth-child(3) { bottom: 24%; left: 16%; }
+      .float-ing:nth-child(4) { bottom: 22%; right: 16%; }
+      .builder-grid { grid-template-columns: 0.92fr 1.08fr; gap: 44px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .ing-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+      .perks-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 1024px) {
+      .section { padding: 84px 0; }
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+      .ing-grid { grid-template-columns: repeat(5, 1fr); }
+      .perks-grid { grid-template-columns: repeat(4, 1fr); }
+      .footer-main { grid-template-columns: 1.15fr 1.85fr; gap: 52px; }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Adaptive Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#home" aria-label="Tega Sips Home">
+        <span class="brand-dot" aria-hidden="true">TS</span>
+        <span class="brand-word">Tega Sips</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#ingredients">Ingredients</a></li>
+          <li><a href="#story">Our Story</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#ingredients">Ingredients</a>
+    <a href="#story">Our Story</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         FULL-SCREEN SWIPEABLE FLAVOUR CAROUSEL HERO
+         ==================================================================== -->
+    <section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured drink flavours">
+      <div class="hero-bg-layer" aria-hidden="true"></div>
+
+      <!-- Giant Faded Flavour Word -->
+      <div class="hero-bg-word" aria-hidden="true">
+        <span id="heroWord">BERRY</span>
+      </div>
+
+      <!-- Floating Mouse-Reactive Ingredients -->
+      <div class="hero-ingredients" id="heroIngredients" aria-hidden="true"></div>
+
+      <!-- Prev / Next Arrow Controls -->
+      <button type="button" class="hero-arrow hero-arrow--prev" id="prevFlavourBtn" aria-label="Previous flavour">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" class="hero-arrow hero-arrow--next" id="nextFlavourBtn" aria-label="Next flavour">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <!-- Centre Clear Cup with Domed Lid, Straw & Round TEGA SIPS Sticker -->
+      <div class="hero-stage">
+        <div class="hero-cup-glow" aria-hidden="true"></div>
+        <div class="hero-cup-wrap">
+          <img id="heroCupImg" class="hero-cup-img" src="" alt="Strawberry Cloud clear iced cup with domed lid, straw, and round Tega Sips sticker" />
+        </div>
+      </div>
+
+      <!-- Round Flavour Thumbnails -->
+      <div class="hero-thumbs" id="heroThumbs" role="group" aria-label="Choose a flavour"></div>
+
+      <!-- Minimal Visible Text: Flavour Name (bottom left) + Add Button with Price (bottom right) -->
+      <div class="hero-bottom">
+        <h1 class="hero-flavour-name" id="heroFlavourName">STRAWBERRY CLOUD</h1>
+        <button type="button" class="hero-add-btn" id="heroAddBtn" aria-label="Add Strawberry Cloud to cart">
+          <span id="heroAddLabel">ADD · £5.20</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: MAKE IT YOURS (Custom Drink Builder with Live Price)
+         ==================================================================== -->
+    <section class="section light-surface reveal" id="make-it-yours" aria-labelledby="makeHeading">
+      <div class="container">
+        <div class="builder-grid">
+          <div class="builder-preview" id="builderPreview">
+            <img id="builderCupImg" class="builder-cup-img" src="" alt="Customised Tega Sips iced drink cup preview" />
+            <div class="builder-summary-pill" id="builderSummary">Strawberry Cloud · Regular · Dairy</div>
+          </div>
+
+          <div class="builder-controls">
+            <div>
+              <p class="section-eyebrow">Custom Bar</p>
+              <h2 class="display section-heading" id="makeHeading">Make It Yours</h2>
+            </div>
+
+            <div>
+              <span class="opt-group-label">Flavour Base</span>
+              <div class="chip-row" id="builderFlavourChips"></div>
+            </div>
+
+            <div>
+              <span class="opt-group-label">Size</span>
+              <div class="chip-row" id="builderSizeChips">
+                <button type="button" class="opt-chip" data-size="Regular" data-add="0" aria-pressed="true">Regular</button>
+                <button type="button" class="opt-chip" data-size="Large" data-add="0.70" aria-pressed="false">Large +£0.70</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="opt-group-label">Milk</span>
+              <div class="chip-row" id="builderMilkChips">
+                <button type="button" class="opt-chip" data-milk="Dairy" data-add="0" aria-pressed="true">Dairy</button>
+                <button type="button" class="opt-chip" data-milk="Oat" data-add="0.40" aria-pressed="false">Oat +£0.40</button>
+                <button type="button" class="opt-chip" data-milk="Almond" data-add="0.40" aria-pressed="false">Almond +£0.40</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="opt-group-label">Extras</span>
+              <div class="chip-row" id="builderExtraChips">
+                <button type="button" class="opt-chip" data-extra="Whipped cream" data-add="0.60" aria-pressed="false">Whipped cream +£0.60</button>
+                <button type="button" class="opt-chip" data-extra="Boba" data-add="0.80" aria-pressed="false">Boba +£0.80</button>
+              </div>
+            </div>
+
+            <div class="builder-cta-bar">
+              <div class="live-price" id="builderLivePrice" aria-live="polite">£5.20</div>
+              <button type="button" class="primary-cta" id="builderAddBtn">Add Custom Drink</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: FLAVOUR MARQUEE
+         ==================================================================== -->
+    <section class="marquee-band reveal" id="marquee" aria-label="Flavour lineup">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: MENU — LARGE COLOURED CARD PER FLAVOUR
+         ==================================================================== -->
+    <section class="section light-surface reveal" id="menu" aria-labelledby="menuHeading">
+      <div class="container">
+        <p class="section-eyebrow">All Five Signatures</p>
+        <h2 class="display section-heading" id="menuHeading">The Tega Menu</h2>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: INGREDIENTS — NUMBERED CARDS 01–05
+         ==================================================================== -->
+    <section class="section ingredients-section light-surface reveal" id="ingredients" aria-labelledby="ingHeading">
+      <div class="container">
+        <p class="section-eyebrow">Real Craft, Zero Powders</p>
+        <h2 class="display section-heading" id="ingHeading">What Goes In The Cup</h2>
+        <div class="ing-grid" id="ingGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: OUR STORY
+         ==================================================================== -->
+    <section class="section light-surface reveal" id="story" aria-labelledby="storyHeading">
+      <div class="container">
+        <div class="story-grid">
+          <div>
+            <p class="section-eyebrow">Our Story</p>
+            <h2 class="display section-heading" id="storyHeading">Poured Cold. Layered Bold.</h2>
+            <p class="story-lead">
+              Tega Sips began with a simple promise: every iced drink should taste as vibrant as it looks. We macerate real berries every morning, stone-whisk ceremonial matcha to order, and steep single-origin cold brew for 18 hours — always finished in our signature clear domed cup with cloud foam.
+            </p>
+            <div class="story-stats">
+              <div class="stat-pill">
+                <strong>5</strong>
+                <span>Bold Flavours</span>
+              </div>
+              <div class="stat-pill">
+                <strong>18 HR</strong>
+                <span>Cold Steep</span>
+              </div>
+              <div class="stat-pill">
+                <strong>100%</strong>
+                <span>Real Fruit</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-visual">
+            <img id="storyCupImg" class="story-cup-img" src="" alt="Tega Sips Matcha Ritual iced cup with domed lid and straw" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       SECTION 6: STANDARD SHOPIFY STORE FOOTER
+       ==================================================================== -->
+  <footer class="site-footer reveal" id="footer">
+    <div class="container">
+      <div class="perks-grid">
+        <div class="perk-card">
+          <h3 class="display">Fresh To Order</h3>
+          <p>Hand-shaken cold over crystal ice the moment you tap add.</p>
+        </div>
+        <div class="perk-card">
+          <h3 class="display">Plant Milks Ready</h3>
+          <p>Creamy barista oat and roasted almond milk always stocked.</p>
+        </div>
+        <div class="perk-card">
+          <h3 class="display">Recyclable Cups</h3>
+          <p>100% rPET clear domed cups and paper-wrapped straws.</p>
+        </div>
+        <div class="perk-card">
+          <h3 class="display">Click &amp; Collect</h3>
+          <p>Skip the queue and pick up at the cold bar in 5 minutes.</p>
+        </div>
+      </div>
+
+      <div class="footer-main">
+        <div>
+          <h3 class="display" style="font-size:28px;color:#fff">Join The Sip Club</h3>
+          <p style="font-size:14px;color:#c8bcc0;margin-top:6px;max-width:360px">
+            Hear about seasonal cups first and grab a demo welcome treat.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <label class="skip-link" for="newsletterEmail">Email address</label>
+            <input id="newsletterEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+            <button type="submit">Join</button>
+          </form>
+          <p class="newsletter-status" id="newsletterStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 class="display">Shop</h4>
+            <ul>
+              <li><a href="#menu">All Flavours</a></li>
+              <li><a href="#make-it-yours">Make It Yours</a></li>
+              <li><a href="#home">Featured Sip</a></li>
+              <li><a href="#ingredients">Real Ingredients</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="display">Help</h4>
+            <ul>
+              <li><a href="#make-it-yours">Allergens &amp; Milk</a></li>
+              <li><a href="#footer">Click &amp; Collect</a></li>
+              <li><a href="#footer">Order FAQ</a></li>
+              <li><a href="#footer">Contact Bar</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="display">Company</h4>
+            <ul>
+              <li><a href="#story">Our Story</a></li>
+              <li><a href="#ingredients">Sourcing</a></li>
+              <li><a href="#footer">Sustainability</a></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Tega Sips. A Tega Designs concept.</p>
+        <div class="payment-labels" aria-label="Accepted demo payment methods">
+          <span class="pay-badge">Debit &amp; Credit Card</span>
+          <span class="pay-badge">Contactless</span>
+          <span class="pay-badge">Express Pay</span>
+          <span class="pay-badge">Demo Checkout</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-In Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 class="display" id="cartTitle" style="font-size:28px">Your Sips</h2>
+      <button type="button" class="cart-close" id="cartCloseBtn" aria-label="Close cart drawer">Close ✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-foot">
+      <div class="demo-checkout-banner" id="demoCheckoutBanner" role="status" aria-live="polite">
+        This is a demo store, so no payment is taken
+      </div>
+      <div class="cart-total-row">
+        <span style="font-size:15px;font-weight:800;color:var(--ink-muted)">Total</span>
+        <span class="cart-total-val" id="cartTotal">£0.00</span>
+      </div>
+      <button type="button" class="cart-checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Live Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ====================================================================
+         1. FLAVOUR DATA (Exact Spec Colours, Words & GBP Prices)
+         ==================================================================== */
+      const FLAVOURS = [
+        {
+          id: "berry",
+          name: "Strawberry Cloud",
+          color: "#c4466c",
+          deep: "#6f1b38",
+          light: "#f7bfd0",
+          swirl: "#f6dfe6",
+          word: "BERRY",
+          price: 5.20,
+          desc: "Crushed summer strawberries swirled into chilled milk and topped with soft cloud foam.",
+          ingredient: "Strawberries",
+          ingredientDesc: "Sun-ripened strawberries macerated fresh every morning for bright, juicy berry ribbons."
+        },
+        {
+          id: "matcha",
+          name: "Matcha Ritual",
+          color: "#587535",
+          deep: "#2c401c",
+          light: "#cde0b1",
+          swirl: "#edf3e1",
+          word: "MATCHA",
+          price: 4.80,
+          desc: "Stone-milled ceremonial green tea hand-whisked silky smooth over clear ice.",
+          ingredient: "Matcha Leaves",
+          ingredientDesc: "First-harvest shade-grown tea leaves whisked fresh for clean emerald vibrancy and smooth umami."
+        },
+        {
+          id: "mango",
+          name: "Mango Sunrise",
+          color: "#c47a08",
+          deep: "#6e3d04",
+          light: "#fbd898",
+          swirl: "#fff1d4",
+          word: "MANGO",
+          price: 4.90,
+          desc: "Ripe golden mango nectar layered beneath cold sweet cream for a tropical lift.",
+          ingredient: "Mango",
+          ingredientDesc: "Golden ripe mangoes pureed whole without concentrates for a sunlit, velvety pour."
+        },
+        {
+          id: "caramel",
+          name: "Caramel Crush",
+          color: "#8a542b",
+          deep: "#3f230f",
+          light: "#e5c1a3",
+          swirl: "#f5e6d8",
+          word: "CARAMEL",
+          price: 5.40,
+          desc: "18-hour slow-steeped cold brew marbled with toasted sea-salt caramel cream.",
+          ingredient: "Coffee Beans",
+          ingredientDesc: "Medium-roast single-origin beans steeped cold for 18 hours for chocolatey depth and zero bitterness."
+        },
+        {
+          id: "blue",
+          name: "Blueberry Dream",
+          color: "#6a4a9e",
+          deep: "#301d55",
+          light: "#d5c6f0",
+          swirl: "#eee8fa",
+          word: "BLUE",
+          price: 5.10,
+          desc: "Wild blueberry compote shaken with vanilla bean and a pillowy cold cloud top.",
+          ingredient: "Blueberries",
+          ingredientDesc: "Plump wild blueberries gently simmered with vanilla pod for deep violet sweetness."
+        }
+      ];
+
+      const gbp = (n) => "£" + Number(n).toFixed(2);
+      const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ====================================================================
+         2. TRANSPARENT CUP & INGREDIENT SVG DATA-URI GENERATORS
+         ==================================================================== */
+      function svgToUri(svg) {
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+      }
+
+      function cupDataUri(fl, opts = {}) {
+        const showWhip = Boolean(opts.whip);
+        const showBoba = Boolean(opts.boba);
+        const bobaMarkup = showBoba ? `
+          <g fill="${fl.deep}" fill-opacity="0.88">
+            <circle cx="94" cy="316" r="8"/><circle cx="112" cy="322" r="8"/>
+            <circle cx="130" cy="318" r="8.5"/><circle cx="148" cy="322" r="8"/>
+            <circle cx="164" cy="315" r="7.5"/><circle cx="104" cy="304" r="7"/>
+            <circle cx="122" cy="306" r="7.5"/><circle cx="142" cy="305" r="7"/>
+            <circle cx="158" cy="302" r="7"/>
+          </g>
+          <g fill="#ffffff" fill-opacity="0.4">
+            <circle cx="92" cy="313" r="2"/><circle cx="110" cy="319" r="2"/>
+            <circle cx="128" cy="315" r="2"/><circle cx="146" cy="319" r="2"/>
+          </g>` : "";
+
+        const whipMarkup = showWhip ? `
+          <path d="M72 122C74 88 96 74 114 80C120 56 146 58 152 80C170 74 186 90 188 122H72Z" fill="#ffffff" fill-opacity="0.96"/>
+          <path d="M88 122C94 98 112 88 130 92C148 88 166 98 172 122H88Z" fill="${fl.swirl}" fill-opacity="0.85"/>` : `
+          <path d="M78 122C80 100 96 90 114 94C120 78 144 78 150 94C166 90 180 102 182 122H78Z" fill="${fl.swirl}" fill-opacity="0.92"/>
+          <path d="M92 122C96 108 112 100 130 104C148 100 164 108 168 122H92Z" fill="#ffffff" fill-opacity="0.72"/>`;
+
+        const svg = `<svg width="260" height="360" viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="liq" x1="130" y1="125" x2="130" y2="338" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${fl.swirl}"/>
+              <stop offset="30%" stop-color="${fl.light}"/>
+              <stop offset="72%" stop-color="${fl.color}"/>
+              <stop offset="100%" stop-color="${fl.deep}"/>
+            </linearGradient>
+            <linearGradient id="dome" x1="130" y1="48" x2="130" y2="126" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14"/>
+            </linearGradient>
+            <linearGradient id="glass" x1="56" y1="126" x2="204" y2="338" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
+              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.06"/>
+              <stop offset="80%" stop-color="#ffffff" stop-opacity="0.02"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="130" cy="343" rx="68" ry="11" fill="#000000" fill-opacity="0.22"/>
+          <path d="M148 14L164 18L136 142L120 138L148 14Z" fill="${fl.deep}"/>
+          <path d="M150 15L155 16L128 140L123 139L150 15Z" fill="#ffffff" fill-opacity="0.34"/>
+          <path d="M58 122C58 76 90 50 130 50C170 50 202 76 202 122H58Z" fill="url(#dome)" stroke="#ffffff" stroke-opacity="0.76" stroke-width="2.5"/>
+          ${whipMarkup}
+          <ellipse cx="138" cy="58" rx="14" ry="5" fill="${fl.deep}" fill-opacity="0.34" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5"/>
+          <path d="M56 126H204L185 322C184 331 176 338 166 338H94C84 338 76 331 75 322L56 126Z" fill="url(#liq)"/>
+          <path d="M62 178C86 164 106 196 132 182C158 168 178 192 198 176L194 218C170 232 150 204 126 220C102 236 82 210 65 222L62 178Z" fill="${fl.swirl}" fill-opacity="0.58"/>
+          <path d="M69 248C94 236 112 262 138 248C162 234 176 254 191 244L186 296C166 306 146 286 124 298C102 310 86 292 73 298L69 248Z" fill="${fl.deep}" fill-opacity="0.34"/>
+          ${bobaMarkup}
+          <rect x="74" y="138" width="32" height="28" rx="7" transform="rotate(-12 74 138)" fill="#ffffff" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5"/>
+          <rect x="142" y="134" width="34" height="28" rx="7" transform="rotate(14 142 134)" fill="#ffffff" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5"/>
+          <rect x="108" y="150" width="30" height="26" rx="6" transform="rotate(6 108 150)" fill="#ffffff" fill-opacity="0.3" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+          <path d="M56 126H204L185 322C184 331 176 338 166 338H94C84 338 76 331 75 322L56 126Z" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.74" stroke-width="2.5"/>
+          <rect x="48" y="118" width="164" height="12" rx="6" fill="#ffffff" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.5"/>
+          <path d="M72 140L86 318" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+          <path d="M188 144L176 312" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="96" cy="276" r="3" fill="#ffffff" fill-opacity="0.65"/>
+          <circle cx="168" cy="264" r="2.5" fill="#ffffff" fill-opacity="0.6"/>
+          <circle cx="162" cy="284" r="4" fill="#ffffff" fill-opacity="0.48"/>
+          <circle cx="88" cy="204" r="2.5" fill="#ffffff" fill-opacity="0.6"/>
+          <circle cx="130" cy="232" r="41" fill="#faf6f2" stroke="${fl.deep}" stroke-width="2.5"/>
+          <circle cx="130" cy="232" r="35" fill="none" stroke="${fl.color}" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle cx="130" cy="232" r="29" fill="${fl.deep}"/>
+          <text x="130" y="229" text-anchor="middle" fill="#faf6f2" font-family="Impact, Arial Black, sans-serif" font-size="14" letter-spacing="1.2">TEGA</text>
+          <text x="130" y="245" text-anchor="middle" fill="#faf6f2" font-family="Impact, Arial Black, sans-serif" font-size="14" letter-spacing="1.2">SIPS</text>
+        </svg>`;
+        return svgToUri(svg);
+      }
+
+      const INGREDIENT_URIS = {
+        berry: svgToUri(`<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 24C74 24 88 38 84 60C80 80 65 96 55 98C45 96 30 80 26 60C22 38 36 24 55 24Z" fill="#e12d53"/>
+          <path d="M55 24C66 24 76 34 74 52C71 70 60 88 55 98C45 96 30 80 26 60C22 38 36 24 55 24Z" fill="#f0476b" fill-opacity="0.55"/>
+          <path d="M36 28C42 20 50 22 55 28C60 22 68 20 74 28C66 32 60 32 55 28C50 32 44 32 36 28Z" fill="#467c2b"/>
+          <path d="M46 24C48 16 55 12 55 12C55 12 62 16 64 24C58 26 52 26 46 24Z" fill="#5d9b3a"/>
+          <circle cx="42" cy="48" r="2.2" fill="#ffe09e"/><circle cx="56" cy="44" r="2.2" fill="#ffe09e"/><circle cx="68" cy="50" r="2.2" fill="#ffe09e"/>
+          <circle cx="48" cy="62" r="2.2" fill="#ffe09e"/><circle cx="62" cy="64" r="2.2" fill="#ffe09e"/><circle cx="54" cy="78" r="2.2" fill="#ffe09e"/>
+          <ellipse cx="40" cy="40" rx="5" ry="9" transform="rotate(-18 40 40)" fill="#ffffff" fill-opacity="0.28"/>
+        </svg>`),
+        matcha: svgToUri(`<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 76C24 44 50 20 88 18C84 56 60 82 22 76Z" fill="#638a35"/>
+          <path d="M22 76C42 56 62 38 88 18" stroke="#cbe39f" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M42 92C50 68 72 52 96 54C88 80 68 96 42 92Z" fill="#406120"/>
+          <path d="M42 92C58 76 74 64 96 54" stroke="#a7cc74" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="36" r="5" fill="#a7cc74" fill-opacity="0.72"/>
+          <circle cx="82" cy="86" r="4" fill="#cbe39f" fill-opacity="0.82"/>
+        </svg>`),
+        mango: svgToUri(`<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 68C16 42 36 18 66 20C88 22 96 42 88 64C80 86 52 96 34 86C26 82 24 76 22 68Z" fill="#f59e0b"/>
+          <path d="M32 66C28 46 44 28 66 30C80 32 86 46 80 62C74 78 52 84 40 78C34 75 33 71 32 66Z" fill="#fcd34d"/>
+          <rect x="44" y="42" width="16" height="16" rx="4" transform="rotate(-10 44 42)" fill="#fbbf24" stroke="#fff3c4" stroke-width="1.5"/>
+          <rect x="60" y="54" width="15" height="15" rx="4" transform="rotate(8 60 54)" fill="#f59e0b" stroke="#fff3c4" stroke-width="1.5"/>
+          <ellipse cx="42" cy="34" rx="7" ry="3.5" transform="rotate(-30 42 34)" fill="#ffffff" fill-opacity="0.45"/>
+        </svg>`),
+        caramel: svgToUri(`<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-24 44 52)">
+            <ellipse cx="44" cy="52" rx="22" ry="32" fill="#5a2f15"/>
+            <ellipse cx="40" cy="48" rx="14" ry="22" fill="#7b4321" fill-opacity="0.65"/>
+            <path d="M44 22C38 40 50 64 44 82" stroke="#2d1508" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(28 74 66)">
+            <ellipse cx="74" cy="66" rx="18" ry="26" fill="#46220e"/>
+            <path d="M74 42C69 56 79 74 74 90" stroke="#220f05" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <circle cx="76" cy="28" r="8" fill="#d98a3c" fill-opacity="0.82"/>
+          <circle cx="24" cy="84" r="5" fill="#c47832" fill-opacity="0.72"/>
+        </svg>`),
+        blue: svgToUri(`<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="46" cy="56" r="28" fill="#4c3285"/>
+          <circle cx="40" cy="48" r="18" fill="#7b5ec2" fill-opacity="0.52"/>
+          <path d="M38 30L42 24L46 29L50 24L54 30" stroke="#29174f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="76" cy="70" r="20" fill="#3b246b"/>
+          <circle cx="72" cy="64" r="11" fill="#6f53b3" fill-opacity="0.5"/>
+          <circle cx="72" cy="34" r="13" fill="#5d429c"/>
+          <circle cx="34" cy="44" r="4" fill="#ffffff" fill-opacity="0.38"/>
+        </svg>`)
+      };
+
+      const BASE_CUP_URIS = Object.fromEntries(FLAVOURS.map(f => [f.id, cupDataUri(f)]));
+
+      /* ====================================================================
+         3. STATE
+         ==================================================================== */
+      const state = {
+        activeIdx: 0, // Strawberry Cloud first
+        autoplayPaused: false,
+        builder: {
+          flavourIdx: 0,
+          size: "Regular",
+          sizeAdd: 0,
+          milk: "Dairy",
+          milkAdd: 0,
+          extras: new Map() // name -> price
+        },
+        cart: []
+      };
+
+      let autoplayTimer = null;
+      let toastTimer = null;
+
+      /* ====================================================================
+         4. HERO CAROUSEL, THEME SYNC & MOUSE PARALLAX
+         ==================================================================== */
+      const root = document.documentElement;
+      const heroEl = document.getElementById("home");
+      const heroWordEl = document.getElementById("heroWord");
+      const heroCupImg = document.getElementById("heroCupImg");
+      const heroFlavourName = document.getElementById("heroFlavourName");
+      const heroAddBtn = document.getElementById("heroAddBtn");
+      const heroAddLabel = document.getElementById("heroAddLabel");
+      const heroIngredientsEl = document.getElementById("heroIngredients");
+      const heroThumbsEl = document.getElementById("heroThumbs");
+
+      function renderHeroThumbs() {
+        heroThumbsEl.innerHTML = FLAVOURS.map((fl, i) => `
+          <button
+            type="button"
+            class="flavour-thumb"
+            style="background:${fl.color}"
+            data-thumb-idx="${i}"
+            aria-label="Show ${fl.name}"
+            aria-pressed="${i === state.activeIdx ? "true" : "false"}"
+          >
+            <img src="${BASE_CUP_URIS[fl.id]}" alt="" aria-hidden="true" />
+          </button>
+        `).join("");
+      }
+
+      function renderFloatingIngredients(fl) {
+        const specs = [
+          { bx: "70px",  by: "70px",  br: "-40deg", rot: "-16deg", depth: 18 },
+          { bx: "-70px", by: "60px",  br: "35deg",  rot: "20deg",  depth: -22 },
+          { bx: "80px",  by: "-60px", br: "28deg",  rot: "14deg",  depth: -14 },
+          { bx: "-80px", by: "-55px", br: "-34deg", rot: "-22deg", depth: 24 }
+        ];
+        heroIngredientsEl.innerHTML = specs.map((sp) => `
+          <div class="float-ing burst" data-depth="${sp.depth}" style="--bx:${sp.bx};--by:${sp.by};--br:${sp.br};--rot:${sp.rot}">
+            <img src="${INGREDIENT_URIS[fl.id]}" alt="" />
+          </div>
+        `).join("");
+      }
+
+      function setFlavour(nextIdx, direction = "next", syncBuilder = true) {
+        const idx = (nextIdx + FLAVOURS.length) % FLAVOURS.length;
+        state.activeIdx = idx;
+        const fl = FLAVOURS[idx];
+
+        // Smooth page, header & button colour update
+        root.style.setProperty("--flavour", fl.color);
+        root.style.setProperty("--flavour-deep", fl.deep);
+        root.style.setProperty("--flavour-light", fl.light);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", fl.color);
+
+        // Background word
+        heroWordEl.textContent = fl.word;
+        heroWordEl.classList.remove("word-pop");
+        void heroWordEl.offsetWidth;
+        heroWordEl.classList.add("word-pop");
+
+        // Cup slide + slight rotation
+        heroCupImg.src = BASE_CUP_URIS[fl.id];
+        heroCupImg.alt = `${fl.name} clear iced cup with domed lid, straw, and round Tega Sips sticker`;
+        heroCupImg.classList.remove("enter-next", "enter-prev");
+        void heroCupImg.offsetWidth;
+        heroCupImg.classList.add(direction === "prev" ? "enter-prev" : "enter-next");
+
+        // Ingredients burst in
+        renderFloatingIngredients(fl);
+
+        // Minimal hero bottom text
+        heroFlavourName.textContent = fl.name;
+        heroAddLabel.textContent = `ADD · ${gbp(fl.price)}`;
+        heroAddBtn.setAttribute("aria-label", `Add ${fl.name} for ${gbp(fl.price)} to cart`);
+
+        // Thumbnails active state
+        heroThumbsEl.querySelectorAll(".flavour-thumb").forEach((btn, i) => {
+          btn.setAttribute("aria-pressed", i === idx ? "true" : "false");
+        });
+
+        // Keep Make It Yours synced with hero flavour
+        if (syncBuilder) {
+          state.builder.flavourIdx = idx;
+          renderBuilder();
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (reducedMotion() || state.autoplayPaused) return;
+        autoplayTimer = setInterval(() => {
+          if (!state.autoplayPaused && window.scrollY < heroEl.offsetHeight * 0.55) {
+            setFlavour(state.activeIdx + 1, "next", false);
+          }
+        }, 5000);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function pauseOnUserAction() {
+        state.autoplayPaused = true;
+        stopAutoplay();
+      }
+
+      // Hero mouse-reactive floating ingredients
+      heroEl.addEventListener("pointermove", (e) => {
+        if (reducedMotion() || e.pointerType !== "mouse") return;
+        const rect = heroEl.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        heroIngredientsEl.querySelectorAll(".float-ing").forEach((el) => {
+          const d = Number(el.dataset.depth || 16);
+          el.classList.remove("burst");
+          el.style.transform = `translate3d(${(nx * d * 2).toFixed(1)}px, ${(ny * d * 2).toFixed(1)}px, 0) rotate(${el.style.getPropertyValue("--rot")})`;
+        });
+      });
+
+      // Swipe support on Hero
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      heroEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+      });
+      heroEl.addEventListener("pointerup", (e) => {
+        if (!swipeStartX) return;
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        swipeStartX = 0;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          pauseOnUserAction();
+          setFlavour(state.activeIdx + (dx < 0 ? 1 : -1), dx < 0 ? "next" : "prev");
+        }
+      });
+
+      // Arrows, Thumbnails & Keyboard Arrows
+      document.getElementById("prevFlavourBtn").addEventListener("click", () => {
+        pauseOnUserAction();
+        setFlavour(state.activeIdx - 1, "prev");
+      });
+      document.getElementById("nextFlavourBtn").addEventListener("click", () => {
+        pauseOnUserAction();
+        setFlavour(state.activeIdx + 1, "next");
+      });
+      heroThumbsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-thumb-idx]");
+        if (!btn) return;
+        pauseOnUserAction();
+        const idx = Number(btn.dataset.thumbIdx);
+        setFlavour(idx, idx < state.activeIdx ? "prev" : "next");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (document.getElementById("cartDrawer").classList.contains("open")) {
+          if (e.key === "Escape") closeCart();
+          return;
+        }
+        if (e.target.matches("input, textarea")) return;
+        if (e.key === "ArrowRight") {
+          pauseOnUserAction();
+          setFlavour(state.activeIdx + 1, "next");
+        } else if (e.key === "ArrowLeft") {
+          pauseOnUserAction();
+          setFlavour(state.activeIdx - 1, "prev");
+        }
+      });
+
+      // Hero Add Button
+      heroAddBtn.addEventListener("click", () => {
+        pauseOnUserAction();
+        const fl = FLAVOURS[state.activeIdx];
+        addToCart({ flavour: fl, options: "Regular · Dairy", unitPrice: fl.price });
+      });
+
+      /* ====================================================================
+         5. MAKE IT YOURS CUSTOMIZER (Live Price + Dynamic Cup Preview)
+         ==================================================================== */
+      const builderFlavourChips = document.getElementById("builderFlavourChips");
+      const builderCupImg = document.getElementById("builderCupImg");
+      const builderSummary = document.getElementById("builderSummary");
+      const builderLivePrice = document.getElementById("builderLivePrice");
+      const builderPreview = document.getElementById("builderPreview");
+
+      function renderBuilderFlavourChips() {
+        builderFlavourChips.innerHTML = FLAVOURS.map((fl, i) => `
+          <button type="button" class="opt-chip" data-b-flavour="${i}" aria-pressed="${i === state.builder.flavourIdx ? "true" : "false"}">${fl.name}</button>
+        `).join("");
+      }
+
+      function computeBuilderPrice() {
+        const fl = FLAVOURS[state.builder.flavourIdx];
+        let total = fl.price + state.builder.sizeAdd + state.builder.milkAdd;
+        for (const extraCost of state.builder.extras.values()) total += extraCost;
+        return total;
+      }
+
+      function renderBuilder() {
+        const fl = FLAVOURS[state.builder.flavourIdx];
+        const total = computeBuilderPrice();
+        const hasWhip = state.builder.extras.has("Whipped cream");
+        const hasBoba = state.builder.extras.has("Boba");
+
+        builderFlavourChips.querySelectorAll("[data-b-flavour]").forEach((btn, i) => {
+          btn.setAttribute("aria-pressed", i === state.builder.flavourIdx ? "true" : "false");
+        });
+
+        builderPreview.style.background = `radial-gradient(circle at 50% 38%, ${fl.color} 0%, ${fl.deep} 95%)`;
+        builderCupImg.src = cupDataUri(fl, { whip: hasWhip, boba: hasBoba });
+        builderCupImg.alt = `${fl.name} custom iced cup preview`;
+        builderCupImg.classList.toggle("is-large", state.builder.size === "Large");
+
+        const parts = [fl.name, state.builder.size, `${state.builder.milk} milk`, ...state.builder.extras.keys()];
+        builderSummary.textContent = parts.join(" · ");
+        builderLivePrice.textContent = gbp(total);
+      }
+
+      builderFlavourChips.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-b-flavour]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.bFlavour);
+        state.builder.flavourIdx = idx;
+        setFlavour(idx, "next", false);
+        renderBuilder();
+      });
+
+      document.getElementById("builderSizeChips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-size]");
+        if (!btn) return;
+        state.builder.size = btn.dataset.size;
+        state.builder.sizeAdd = Number(btn.dataset.add);
+        document.querySelectorAll("#builderSizeChips .opt-chip").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        renderBuilder();
+      });
+
+      document.getElementById("builderMilkChips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-milk]");
+        if (!btn) return;
+        state.builder.milk = btn.dataset.milk;
+        state.builder.milkAdd = Number(btn.dataset.add);
+        document.querySelectorAll("#builderMilkChips .opt-chip").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        renderBuilder();
+      });
+
+      document.getElementById("builderExtraChips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-extra]");
+        if (!btn) return;
+        const name = btn.dataset.extra;
+        if (state.builder.extras.has(name)) {
+          state.builder.extras.delete(name);
+          btn.setAttribute("aria-pressed", "false");
+        } else {
+          state.builder.extras.set(name, Number(btn.dataset.add));
+          btn.setAttribute("aria-pressed", "true");
+        }
+        renderBuilder();
+      });
+
+      document.getElementById("builderAddBtn").addEventListener("click", () => {
+        const fl = FLAVOURS[state.builder.flavourIdx];
+        const parts = [state.builder.size, `${state.builder.milk} milk`, ...state.builder.extras.keys()];
+        addToCart({ flavour: fl, options: parts.join(" · "), unitPrice: computeBuilderPrice() });
+      });
+
+      /* ====================================================================
+         6. MARQUEE, MENU CARDS, NUMBERED INGREDIENTS & STORY IMAGE
+         ==================================================================== */
+      function renderStaticSections() {
+        // Marquee (duplicated twice for seamless infinite loop)
+        const groupHtml = FLAVOURS.map(f =>
+          `<span class="marquee-item">${f.name}</span><span class="marquee-star" aria-hidden="true">✦</span>`
+        ).join("");
+        document.getElementById("marqueeTrack").innerHTML =
+          `<div class="marquee-group">${groupHtml}</div><div class="marquee-group" aria-hidden="true">${groupHtml}</div>`;
+
+        // Menu Grid (Large Coloured Card Per Flavour)
+        document.getElementById("menuGrid").innerHTML = FLAVOURS.map((fl, i) => `
+          <article class="menu-card" style="background:linear-gradient(160deg, ${fl.color} 0%, ${fl.deep} 100%)">
+            <div class="menu-cup-stage">
+              <img class="menu-cup-img" src="${BASE_CUP_URIS[fl.id]}" alt="${fl.name} iced drink in clear domed Tega Sips cup" />
+            </div>
+            <h3 class="display menu-card-title">${fl.name}</h3>
+            <p class="menu-card-desc">${fl.desc}</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">${gbp(fl.price)}</span>
+              <button type="button" class="menu-add-btn" style="color:${fl.deep}" data-menu-add="${i}">Add to cart</button>
+            </div>
+          </article>
+        `).join("");
+
+        // Numbered Ingredient Cards (01–05)
+        document.getElementById("ingGrid").innerHTML = FLAVOURS.map((fl, i) => `
+          <article class="ing-card" style="--card-accent:${fl.color}">
+            <div class="ing-card-top">
+              <span class="ing-num" style="color:${fl.color}">0${i + 1}</span>
+              <img class="ing-float-img" src="${INGREDIENT_URIS[fl.id]}" alt="${fl.ingredient} floating ingredient illustration" />
+            </div>
+            <h3 class="display ing-name">${fl.ingredient}</h3>
+            <p class="ing-desc">${fl.ingredientDesc}</p>
+          </article>
+        `).join("");
+
+        // Story Cup
+        const storyCup = document.getElementById("storyCupImg");
+        storyCup.src = BASE_CUP_URIS.matcha;
+      }
+
+      document.getElementById("menuGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-menu-add]");
+        if (!btn) return;
+        const fl = FLAVOURS[Number(btn.dataset.menuAdd)];
+        addToCart({ flavour: fl, options: "Regular · Dairy", unitPrice: fl.price });
+      });
+
+      /* ====================================================================
+         7. CART DRAWER, TOAST & DEMO CHECKOUT
+         ==================================================================== */
+      const cartDrawer = document.getElementById("cartDrawer");
+      const cartBackdrop = document.getElementById("cartBackdrop");
+      const cartItemsEl = document.getElementById("cartItems");
+      const cartCountEl = document.getElementById("cartCount");
+      const cartTotalEl = document.getElementById("cartTotal");
+      const demoBanner = document.getElementById("demoCheckoutBanner");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function addToCart({ flavour, options, unitPrice }) {
+        state.cart.push({
+          uid: Date.now() + Math.random(),
+          flavour,
+          options,
+          unitPrice
+        });
+        demoBanner.classList.remove("visible");
+        renderCart();
+        showToast(`Added ${flavour.name} (${gbp(unitPrice)}) to cart`);
+      }
+
+      function renderCart() {
+        cartCountEl.textContent = String(state.cart.length);
+        const total = state.cart.reduce((sum, item) => sum + item.unitPrice, 0);
+        cartTotalEl.textContent = gbp(total);
+
+        if (!state.cart.length) {
+          cartItemsEl.innerHTML = `<p class="cart-empty">Your cup tray is empty.<br/>Tap any flavour to start sipping.</p>`;
+          return;
+        }
+
+        cartItemsEl.innerHTML = state.cart.map((item) => `
+          <div class="cart-item">
+            <div class="cart-item-thumb" style="background:${item.flavour.color}">
+              <img src="${BASE_CUP_URIS[item.flavour.id]}" alt="${item.flavour.name}" />
+            </div>
+            <div class="cart-item-info">
+              <h3 class="display cart-item-name">${item.flavour.name}</h3>
+              <p class="cart-item-meta">${item.options}</p>
+              <button type="button" class="cart-remove-btn" data-remove-uid="${item.uid}">Remove</button>
+            </div>
+            <span class="cart-item-price">${gbp(item.unitPrice)}</span>
+          </div>
+        `).join("");
+      }
+
+      function openCart() {
+        cartDrawer.classList.add("open");
+        cartBackdrop.classList.add("open");
+        cartDrawer.setAttribute("aria-hidden", "false");
+        document.getElementById("cartCloseBtn").focus();
+      }
+
+      function closeCart() {
+        cartDrawer.classList.remove("open");
+        cartBackdrop.classList.remove("open");
+        cartDrawer.setAttribute("aria-hidden", "true");
+        document.getElementById("cartOpenBtn").focus();
+      }
+
+      document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+      document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+      cartBackdrop.addEventListener("click", closeCart);
+
+      cartItemsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-uid]");
+        if (!btn) return;
+        const uid = Number(btn.dataset.removeUid);
+        state.cart = state.cart.filter(item => item.uid !== uid);
+        renderCart();
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        demoBanner.classList.add("visible");
+      });
+
+      /* ====================================================================
+         8. HEADER SCROLL, MOBILE NAV, NEWSLETTER & SCROLL REVEAL
+         ==================================================================== */
+      const siteHeader = document.getElementById("siteHeader");
+      window.addEventListener("scroll", () => {
+        siteHeader.classList.toggle("scrolled", window.scrollY > 36);
+        if (window.scrollY > heroEl.offsetHeight * 0.55) {
+          stopAutoplay();
+        } else if (!state.autoplayPaused && !autoplayTimer) {
+          startAutoplay();
+        }
+      }, { passive: true });
+
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNavPanel = document.getElementById("mobileNavPanel");
+      mobileMenuBtn.addEventListener("click", () => {
+        const next = !mobileNavPanel.classList.contains("open");
+        mobileNavPanel.classList.toggle("open", next);
+        mobileMenuBtn.setAttribute("aria-expanded", String(next));
+      });
+      mobileNavPanel.addEventListener("click", (e) => {
+        if (e.target.closest("a")) {
+          mobileNavPanel.classList.remove("open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("newsletterEmail");
+        document.getElementById("newsletterStatus").textContent = "Welcome to the Sip Club (demo signup confirmed).";
+        email.value = "";
+      });
+
+      // Reveal every section smoothly on scroll
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reducedMotion()) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add("is-visible"));
+      }
+
+      /* ====================================================================
+         9. INIT
+         ==================================================================== */
+      renderHeroThumbs();
+      renderBuilderFlavourChips();
+      renderStaticSections();
+      setFlavour(0, "next", true);
+      renderCart();
+      startAutoplay();
+    })();
+  </script>
+</body>
+</html>

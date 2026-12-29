@@ -1,0 +1,46 @@
+/* ==========================================================================
+   DermaPulse Design Tokens — Synced 1:1 with Figma Variable Collection
+   ========================================================================== */
+:root {
+  /* Brand & Clinical Cerulean Palette */
+  --dp-primary: #0F768A;
+  --dp-primary-bright: #1492AA;
+  --dp-primary-deep: #062C35;
+  --dp-primary-soft: #52AAB9;
+  --dp-accent-mist: #8ECAD6;
+
+  /* Surfaces */
+  --dp-surface: #FFFFFF;
+  --dp-canvas: #F1F7F9;
+  --dp-card-tint: #D2ECF1;
+  --dp-input-tint: #ECF6F8;
+  --dp-chip-tint: #DFF1F5;
+
+  /* Ink */
+  --dp-ink: #0B1B24;
+  --dp-ink-muted: #4A6572;
+  --dp-ink-subtle: #6E8A96;
+
+  /* Semantic */
+  --dp-danger: #C93A4A;
+  --dp-success: #0E8A6A;
+
+  /* Typography */
+  --dp-font: 'League Spartan', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --dp-radius-frame: 30px;
+  --dp-radius-card: 18px;
+  --dp-radius-input: 13px;
+  --dp-radius-pill: 999px;
+
+  /* Spacing */
+  --dp-space-xs: 8px;
+  --dp-space-sm: 12px;
+  --dp-space-md: 16px;
+  --dp-space-lg: 24px;
+
+  /* Elevation */
+  --dp-shadow-phone: 0 28px 64px rgba(11, 27, 36, 0.16), 0 4px 16px rgba(15, 118, 138, 0.08);
+  --dp-shadow-nav: 0 10px 24px rgba(15, 118, 138, 0.28);
+}

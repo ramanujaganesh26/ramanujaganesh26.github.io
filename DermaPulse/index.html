@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DermaPulse — Dermatology Clinic Mobile App &amp; Wirepipelines</title>
+    <meta
+      name="description"
+      content="DermaPulse interactive dermatology mobile application and live wirepipeline studio, synced 1:1 with the custom Figma Page 2 design system."
+    />
+    <meta name="theme-color" content="#0F768A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <!-- Left Interactive Wirepipeline Rail -->
+      <aside class="pipeline-rail" id="pipelineRail" aria-label="Wirepipeline Navigator"></aside>
+
+      <!-- Main Prototype & Wireflow Stage -->
+      <main class="studio-stage">
+        <div class="stage-toolbar">
+          <div class="active-route-pill" id="activeRoutePill"></div>
+          <div class="stage-actions">
+            <button class="stage-btn" data-jump="splash">▶ Replay Splash Flow</button>
+            <button class="stage-btn" data-jump="doctor-profile">📅 Booking Flow</button>
+            <button class="stage-btn" data-view-mode="wireflow">⚡ Wirepipelines</button>
+          </div>
+        </div>
+
+        <!-- Exact 360x800 Mobile Prototype Device -->
+        <section class="phone-viewport" id="phoneViewport" aria-label="DermaPulse Mobile App"></section>
+
+        <!-- Visual Wirepipeline Flow Board -->
+        <div class="wireflow-board" id="wireflowBoard" aria-label="Wirepipeline Architecture Board"></div>
+      </main>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

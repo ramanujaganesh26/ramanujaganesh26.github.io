@@ -1,8 +1,5 @@
-# Exclude separate workspace projects and local portfolio captures
+# Local Android Studio project (Gradle builds & APKs kept outside static GitHub Pages repo)
 StratosWeatherAndroid/
-DermaPulse/
-TegaSips/
-portfolio/
 
 # OS / editor artifacts
 .DS_Store
