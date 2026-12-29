@@ -1,4 +1,3 @@
-# ramanujaganesh26.github.io
 
 **Kestrel Digital** — responsive HTML5 & modern CSS5 website redesigned in Figma and engineered into zero-dependency web code.
 
