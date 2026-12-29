@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Design Tokens — Kestrel Digital Standard-Class Design System
+   Bespoke Architectural Palette:
+     Midnight Navy (#0E1A2B) + Solar Amber (#FFBE3B) + Swiss Cobalt (#1F4BFF)
+     Glacier Mist (#EBF1F7) + Porcelain Canvas (#F8FAFC)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  /* --- Brand Primitives --- */
+  --palette-amber: #ffbe3b;
+  --palette-cobalt: #1f4bff;
+  --palette-navy: #0e1a2b;
+  --palette-navy-elevated: #172740;
+  --palette-white: #ffffff;
+  --palette-canvas: #f8fafc;
+  --palette-mist: #ebf1f7;
+
+  /* --- Semantic Surface & Text Tokens (CSS Color 5 color-mix in oklch) --- */
+  --surface-page: var(--palette-canvas);
+  --surface-card: var(--palette-white);
+  --surface-muted: var(--palette-mist);
+  --surface-muted-hover: color-mix(in oklch, var(--palette-mist) 90%, var(--palette-navy));
+  --surface-accent: var(--palette-amber);
+  --surface-accent-hover: color-mix(in oklch, var(--palette-amber) 88%, var(--palette-navy));
+  --surface-accent-soft: color-mix(in oklch, var(--palette-amber) 24%, var(--palette-white));
+  --surface-cobalt-soft: color-mix(in oklch, var(--palette-cobalt) 10%, var(--palette-white));
+  --surface-dark: var(--palette-navy);
+  --surface-dark-elevated: var(--palette-navy-elevated);
+  --surface-glass: color-mix(in oklch, var(--palette-canvas) 86%, transparent);
+
+  --text-primary: var(--palette-navy);
+  --text-strong: var(--palette-navy);
+  --text-secondary: #334155;
+  --text-muted: #475569; /* WCAG AA compliant >= 6.4:1 on #EBF1F7 & >= 7.3:1 on #FFFFFF */
+  --text-on-dark: var(--palette-white);
+  --text-on-dark-muted: color-mix(in oklch, var(--palette-white) 78%, var(--palette-navy));
+  --text-on-accent: var(--palette-navy);
+
+  --border-strong: var(--palette-navy);
+  --border-subtle: color-mix(in oklch, var(--palette-navy) 13%, transparent);
+  --border-on-dark: color-mix(in oklch, var(--palette-white) 20%, transparent);
+  --border-accent: var(--palette-amber);
+
+  /* --- Feedback & Validation States --- */
+  --status-error: #c62828;
+  --status-error-surface: color-mix(in oklch, #c62828 7%, var(--palette-white));
+  --status-success: #0f5132;
+  --status-success-surface: color-mix(in oklch, var(--palette-amber) 28%, var(--palette-white));
+  --focus-ring: var(--palette-cobalt);
+
+  /* --- Typography (Bricolage Grotesque Display + Plus Jakarta Sans Body) --- */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: clamp(2.4rem, 1.75rem + 2.6vw, 3.85rem);     /* 38px -> 62px */
+  --text-h2: clamp(1.85rem, 1.48rem + 1.3vw, 2.5rem);          /* 30px -> 40px */
+  --text-h3: clamp(1.375rem, 1.15rem + 0.72vw, 1.875rem);      /* 22px -> 30px */
+  --text-h4: clamp(1.125rem, 1.04rem + 0.25vw, 1.25rem);       /* 18px -> 20px */
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.28vw, 1.2rem);     /* 17px -> 19px */
+  --text-body: clamp(0.975rem, 0.94rem + 0.16vw, 1.08rem);     /* 15.6px -> 17.3px */
+  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
+
+  --leading-display: 1.05;
+  --leading-heading: 1.16;
+  --leading-snug: 1.32;
+  --leading-body: 1.6;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-normal: 0em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* --- 8px Spacing Scale --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-section: clamp(4.5rem, 6.8vw, 7.5rem);
+
+  /* --- Layout & Container --- */
+  --container-max: 77.5rem; /* 1240px unified editorial grid */
+  --container-gutter: clamp(1.25rem, 4.2vw, 6.25rem);
+  --header-height: 5.25rem;
+
+  /* --- Radii --- */
+  --radius-badge: 0.5rem;      /* 8px */
+  --radius-control: 0.875rem;  /* 14px */
+  --radius-panel: clamp(1.75rem, 2.8vw, 2.5rem); /* 28px -> 40px */
+  --radius-full: 9999px;
+
+  /* --- Architectural Elevation --- */
+  --border-width: 1.25px;
+  --shadow-brutal: 0 5px 0 0 var(--palette-navy);
+  --shadow-brutal-hover: 0 8px 0 0 var(--palette-navy);
+  --shadow-brutal-active: 0 2px 0 0 var(--palette-navy);
+  --shadow-brutal-sm: 0 3px 0 0 var(--palette-navy);
+  --shadow-header: 0 12px 32px -20px color-mix(in oklch, var(--palette-navy) 22%, transparent);
+  --shadow-dialog: 0 24px 64px -16px color-mix(in oklch, var(--palette-navy) 42%, transparent);
+
+  /* --- Motion Curves --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+
+  /* --- Z-Index Scale --- */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-drawer: 80;
+  --z-toast: 120;
+}

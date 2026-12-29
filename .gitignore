@@ -1,0 +1,9 @@
+# Exclude separate workspace projects and local portfolio captures
+StratosWeatherAndroid/
+DermaPulse/
+TegaSips/
+portfolio/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
